@@ -226,6 +226,102 @@ interface ProcessedDecision extends UserDecision {
 }
 
 /**
+ * 生成本次游戏涉及的金融知识列表
+ */
+async function getFinancialKnowledge(
+  profile: PersonalityProfile,
+  scores: GameScores
+): Promise<string[]> {
+  console.log(">>> [DEBUG] 生成金融知识列表...");
+  
+  try {
+    const apiUrl = "https://api-inference.modelscope.cn/v1";
+    const apiModel = "Qwen/Qwen2.5-72B-Instruct";
+    const apiKey = process.env.FinMindKey?.trim() 
+      || process.env.MODELSCOPE_API_TOKEN?.trim() 
+      || process.env.LLM_KEY?.trim()
+      || process.env.ACCESS_TOKEN?.trim();
+    
+    if (!apiKey) {
+      return getDefaultKnowledge(profile.primaryBias);
+    }
+    
+    const prompt = `
+      根据玩家在模拟交易中表现出的认知偏差【${profile.primaryBias}】和收益率【${scores.returnRate}%】，
+      请生成5条与本次游戏相关的金融知识点。
+      
+      要求：
+      1. 每条知识点30-50字，简洁易懂
+      2. 包含行为金融学概念科普
+      3. 包含实用的投资策略建议
+      4. 用JSON数组格式返回，例如：["知识点1", "知识点2", ...]
+      5. 只返回JSON数组，不要其他内容
+    `;
+    
+    const response = await fetch(`${apiUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: apiModel,
+        messages: [
+          { role: "system", content: "你是金融教育专家，擅长用通俗语言解释复杂的金融概念。只返回JSON数组格式。" },
+          { role: "user", content: prompt }
+        ],
+        stream: false
+      }),
+      signal: AbortSignal.timeout(10000)
+    });
+    
+    if (!response.ok) {
+      return getDefaultKnowledge(profile.primaryBias);
+    }
+    
+    const result = await response.json() as { 
+      choices: Array<{ message: { content: string } }> 
+    };
+    
+    const content = result.choices[0].message.content.trim();
+    // 尝试解析 JSON
+    const jsonMatch = content.match(/\[[\s\S]*\]/);
+    if (jsonMatch) {
+      const parsed = JSON.parse(jsonMatch[0]);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.slice(0, 5);
+      }
+    }
+    return getDefaultKnowledge(profile.primaryBias);
+    
+  } catch (error) {
+    console.error("生成金融知识失败:", error);
+    return getDefaultKnowledge(profile.primaryBias);
+  }
+}
+
+/**
+ * 默认金融知识（当 API 失败时使用）
+ */
+function getDefaultKnowledge(bias: string): string[] {
+  const baseKnowledge = [
+    "损失厌恶：人们对损失的痛苦感受约是同等收益快乐的2倍，这导致投资者常常死守亏损仓位。",
+    "锚定效应：投资者容易被买入价格'锚定'，忽视市场基本面变化，错失止损或加仓时机。",
+    "确认偏差：我们倾向于寻找支持自己观点的信息，忽略相反证据，导致决策盲区。",
+    "羊群效应：跟随大众买卖看似安全，但往往在市场顶部追高、底部杀跌。",
+    "止损策略：设定固定比例（如8%）的止损线，用纪律战胜情绪，保护本金。"
+  ];
+  
+  // 根据玩家的认知偏差，调整知识点顺序
+  if (bias.includes("损失厌恶")) {
+    return [baseKnowledge[0], baseKnowledge[4], ...baseKnowledge.slice(1, 4)];
+  } else if (bias.includes("锚定")) {
+    return [baseKnowledge[1], baseKnowledge[4], baseKnowledge[0], baseKnowledge[2], baseKnowledge[3]];
+  }
+  return baseKnowledge;
+}
+
+/**
  * AI 评价生成函数：采用四板块教育复盘架构
  */
 async function getAIEvaluation(
@@ -255,16 +351,16 @@ async function getAIEvaluation(
 
     请按照以下板块撰写点评（总字数 250 字以内，语气幽默且专业）：
 
-     🍃 板块一：导师的开场白 (The Prelude):
+     🍃 导师的开场白 :
     根据 ${scores.returnRate}% 的收益率给予专业且带点幽默的安慰或肯定。强调模拟环境是试错的最好沙盒。
 
-     🕵️ 板块二：人性镜像 (The Psychological Mirror):
+     🕵️ 人性镜像 :
     科普行为金融学概念：结合 ${profile.primaryBias}，解释该心理偏差如何具体影响了玩家的资金曲线。
 
-     🎯 板块三：决策高光/至暗时刻 (Moment of Truth):
+     🎯 决策高光/至暗时刻 :
     分析那笔 ${trade.ticker} 的操作。指出玩家当时是否被杂音干扰，并科普一个相关的投资知识点（如止损策略、信噪比或沉没成本）。
 
-     🕯️ 板块四：导师的寄语 (The Benediction):
+     🕯️ 导师的寄语 :
     给出一句理财箴言，强调“投资不是为了证明聪明，而是为了修炼自律”。
   `;
 
@@ -393,15 +489,19 @@ export async function POST(request: Request): Promise<NextResponse> {
       decisiveness: avgHesitation < 5000 ? "果断" : "犹豫"
     };
 
-    // 4. 执行获取教育型 AI 点评
-    const aiReportText = await getAIEvaluation(profile, features, scores, worstTrade);
+    // 4. 并行获取教育型 AI 点评和金融知识
+    const [aiReportText, knowledgeList] = await Promise.all([
+      getAIEvaluation(profile, features, scores, worstTrade),
+      getFinancialKnowledge(profile, scores)
+    ]);
 
     const responseData = {
       features,
       profile,
       rawDecisions: decisions,
       scores,
-      aiReport: aiReportText 
+      aiReport: aiReportText,
+      knowledgeList // 新增：金融知识列表
     };
 
     // 5. 清理内存，防止内存泄漏

@@ -782,6 +782,7 @@ interface GameReportData {
     decisiveness: string;
   };
   aiReport: string;
+  knowledgeList?: string[]; // 💡 新增：金融知识列表
 }
 
 const START_TIMESTAMP = 1175472000; 
@@ -806,11 +807,25 @@ export default function Page() {
   const [activeModalEvent, setActiveModalEvent] = useState<GameEvent | null>(null);
 
   const [showReport, setShowReport] = useState(false); // 控制报告展示
+  const [showTerminateWarning, setShowTerminateWarning] = useState(false); // 控制倒计时提醒弹窗
   // const [reportData, setReportData] = useState<any>(null); // 存储后端返回的分析结果
   // 💡 3. 使用具体类型替换 any
   const [reportData, setReportData] = useState<GameReportData | null>(null);
   const trading = useTradingLogic(100000);
   const lastPrice = useMemo(() => candles[candles.length - 1]?.close ?? 100, [candles]);
+
+  // 💡 计算剩余建议游戏时间（3分钟 = 180秒）
+  const MIN_PLAY_TIME = 180;
+  const remainingTime = Math.max(0, MIN_PLAY_TIME - gameTime);
+
+  // 💡 处理 terminate 按钮点击
+  const handleTerminateClick = () => {
+    if (gameTime < MIN_PLAY_TIME) {
+      setShowTerminateWarning(true); // 显示警告弹窗
+    } else {
+      finishGame(); // 直接结束
+    }
+  };
 
   // 💡 结算游戏函数
   const finishGame = async () => {
@@ -1004,12 +1019,46 @@ const handleManualTrade = async (action: 'BUY' | 'SELL') => {
           {isPaused ? '▶ RESUME' : '⏸ PAUSE'}
         </button>
         <button 
-          onClick={finishGame}
-          className="px-4 py-1 text-xs font-bold bg-red-600 border border-red-400 hover:bg-red-700 transition-all text-white"
+          onClick={handleTerminateClick}
+          className="px-4 py-1 text-xs font-bold bg-red-600 border border-red-400 hover:bg-red-700 transition-all text-white relative"
         >
           ⏹ TERMINATE & REPORT
+          {remainingTime > 0 && (
+            <span className="ml-2 text-yellow-300">({Math.floor(remainingTime / 60)}:{String(remainingTime % 60).padStart(2, '0')})</span>
+          )}
         </button>
       </div>
+
+      {/* 💡 倒计时警告弹窗 */}
+      {showTerminateWarning && (
+        <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+          <div className="bg-[#1a1a1a] border border-yellow-600 p-6 max-w-md">
+            <h3 className="text-yellow-500 font-bold text-lg mb-4">⚠️ 游戏时间不足</h3>
+            <p className="text-gray-300 text-sm mb-4">
+              为了生成更准确的分析报告，建议游戏时间至少达到 <span className="text-yellow-400 font-bold">3分钟</span>。
+            </p>
+            <p className="text-gray-400 text-sm mb-6">
+              当前已游玩：<span className="text-white font-mono">{Math.floor(gameTime / 60)}分{gameTime % 60}秒</span>
+              <br />
+              建议再玩：<span className="text-yellow-400 font-mono">{Math.floor(remainingTime / 60)}分{remainingTime % 60}秒</span>
+            </p>
+            <div className="flex gap-3">
+              <button 
+                onClick={() => setShowTerminateWarning(false)}
+                className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm font-bold"
+              >
+                继续游戏
+              </button>
+              <button 
+                onClick={() => { setShowTerminateWarning(false); finishGame(); }}
+                className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-bold"
+              >
+                仍然结束
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 报告弹窗组件 (稍后创建) */}
       {showReport && reportData && (

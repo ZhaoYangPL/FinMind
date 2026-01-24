@@ -199,13 +199,14 @@ interface ReportModalProps {
       decisiveness: string;
     };
     aiReport: string;
+    knowledgeList?: string[]; // 💡 新增：金融知识列表
   };
   onClose: () => void;
 }
 
 export default function ReportModal({ data, onClose }: ReportModalProps) {
   // 💡 结构化解构所有属性
-  const { profile, features, rawDecisions, scores, aiReport } = data;
+  const { profile, features, rawDecisions, scores, aiReport, knowledgeList } = data;
   const [showRawData, setShowRawData] = useState(false);
 
   const radarMetrics: Metric[] = [
@@ -279,6 +280,27 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
              {aiReport || "导师正在整理复盘笔记..."} ”
            </div>
         </div>
+
+        {/* 💡 4. 新增：金融知识陈列表 */}
+        {knowledgeList && knowledgeList.length > 0 && (
+          <div className="mt-8 bg-gradient-to-br from-green-900/20 to-transparent border border-green-900/40 p-6">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-2 h-2 bg-green-500 animate-pulse" />
+              <span className="text-green-500 text-xs font-black uppercase tracking-widest">Financial Knowledge // 本局涉及知识点</span>
+            </div>
+            <div className="grid grid-cols-1 gap-3">
+              {knowledgeList.map((knowledge, index) => (
+                <div 
+                  key={index} 
+                  className="flex items-start gap-3 p-3 bg-[#111] border-l-2 border-green-600 hover:bg-[#1a1a1a] transition-all"
+                >
+                  <span className="text-green-500 font-bold text-sm">{index + 1}.</span>
+                  <p className="text-gray-300 text-sm leading-relaxed">{knowledge}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </motion.div>
     </div>
   );
