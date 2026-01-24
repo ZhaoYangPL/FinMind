@@ -269,12 +269,19 @@ async function getAIEvaluation(
   `;
 
   try {
-    // 优先使用魔搭官方 API，回退到 DeepSeek
-    const apiUrl = process.env.LLM_API_URL?.trim() || "https://api-inference.modelscope.cn/v1";
-    const apiModel = process.env.LLM_MODEL?.trim() || "deepseek-ai/DeepSeek-V3";
-    const apiKey = process.env.LLM_KEY?.trim();
+    // 魔搭创空间推理 API 配置
+    const apiUrl = "https://api-inference.modelscope.cn/v1";
+    const apiModel = "Qwen/Qwen2.5-72B-Instruct"; // 魔搭免费可用的模型
+    // 尝试多个可能的环境变量名
+    const apiKey = process.env.MODELSCOPE_API_TOKEN?.trim() 
+      || process.env.LLM_KEY?.trim()
+      || process.env.ACCESS_TOKEN?.trim();
     
-    console.log(`>>> [DEBUG] API URL: ${apiUrl}, Model: ${apiModel}, Key exists: ${!!apiKey}`);
+    console.log(`>>> [DEBUG] Using ModelScope API, Model: ${apiModel}, Key exists: ${!!apiKey}`);
+    
+    if (!apiKey) {
+      throw new Error("未找到 API Token，请在创空间设置中配置 MODELSCOPE_API_TOKEN 环境变量");
+    }
     
     const response = await fetch(`${apiUrl}/chat/completions`, {
       method: "POST",
