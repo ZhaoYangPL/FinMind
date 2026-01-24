@@ -307,8 +307,8 @@ async function getFinancialKnowledge(
  */
 function getDefaultKnowledge(bias: string): string[] {
   const baseKnowledge = [
-    "【损失厌恶 Loss Aversion】：诺贝尔奖得主卡尼曼发现，损失带来的痛苦是同等收益快乐的2.5倍，这解释了为何散户总是"割肉难"。",
-    "【锚定效应 Anchoring】：投资者会被最初获取的信息（如买入价）"锚定"，导致无法客观评估当前价值，错失最佳出场时机。",
+    "【损失厌恶 Loss Aversion】：诺贝尔奖得主卡尼曼发现，损失带来的痛苦是同等收益快乐的2.5倍，这解释了为何散户总是难以割肉止损。",
+    "【锚定效应 Anchoring】：投资者会被最初获取的信息（如买入价）锚定，导致无法客观评估当前价值，错失最佳出场时机。",
     "【处置效应 Disposition Effect】：投资者倾向于过早卖出盈利股票、过久持有亏损股票，本质是损失厌恶与心理账户的组合作用。",
     "【均值回归 Mean Reversion】：价格终将回归其长期均值，过度追涨杀跌往往是在与这一统计规律对赌。",
     "【夏普比率 Sharpe Ratio】：衡量每承担一单位风险所获得的超额回报，数值越高说明风险调整后的收益越优。"
