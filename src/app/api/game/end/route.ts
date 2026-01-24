@@ -74,7 +74,7 @@
 //     分析上面提到的 ${significantTrade.ticker} 这笔交易。指出玩家当时是被什么情绪（贪婪/恐惧/杂音）左右了，并科普一个相关的投资知识点。
 
 //     #### 🕯️ 板块四：导师的寄语 (The Benediction)
-//     针对玩家的弱点，给出一句冷酷但实用的理财箴言，重点在于“如何在不确定的波动中生存”。
+//     针对玩家的弱点，给出一句冷酷但实用的理财箴言，重点在于"如何在不确定的波动中生存"。
 //   `;
 
 //   try {
@@ -150,7 +150,7 @@
 //       avgHesitation,
 //       decisiveness: avgHesitation < 5000 ? "果断" : "犹豫"
 //     };
-//     // 💡 新增：寻找“至暗时刻” (亏损最大的那一笔)
+//     // 💡 新增：寻找"至暗时刻" (亏损最大的那一笔)
 //   const significantTrade = decisions.reduce((prev: UserDecision, current: UserDecision) => {
 //     return (prev.pnl < current.pnl) ? prev : current;
 //   }, decisions[0]);
@@ -182,7 +182,7 @@
 //   }
 // }
 /**
- * 💡 强制屏蔽代理：防止 Node.js 进程启动初期读取已失效的系统级代理
+ * 强制屏蔽代理：防止 Node.js 进程启动初期读取已失效的系统级代理
  */
 process.env.HTTPS_PROXY = "";
 process.env.HTTP_PROXY = "";
@@ -199,7 +199,7 @@ import {
 import { sessionStore, UserDecision } from '../store'; 
 import dns from 'node:dns';
 
-// 💡 强制 DNS 优先解析 IPv4，避开校园网常见的 IPv6 握手超时
+// 强制 DNS 优先解析 IPv4，避开校园网常见的 IPv6 握手超时
 dns.setDefaultResultOrder('ipv4first');
 
 interface GameScores {
@@ -208,7 +208,7 @@ interface GameScores {
   avgHesitation: number;
 }
 
-// 💡 定义显著交易的接口，用于“板块三”的至暗时刻分析
+// 定义显著交易的接口，用于至暗时刻分析
 interface SignificantTrade {
   ticker: string;
   action: string;
@@ -217,22 +217,21 @@ interface SignificantTrade {
   newsContext: string; 
 }
 interface ProcessedDecision extends UserDecision {
-  ticker: string;             // 👈 补上这个属性
-  pnl: number;                // 盈亏金额
-  pnlRate?: number;           // 盈亏率
-  // action: string;             // 动作 (买入/卖出)
+  ticker: string;
+  pnl: number;
+  pnlRate?: number;
   action: "BUY" | "SELL" | "STAY";
-  relatedNewsContent?: string; // 新闻背景
+  relatedNewsContent?: string;
 }
 
 /**
- * 生成本次游戏涉及的金融知识列表
+ * 生成本次游戏涉及的金融知识列表 - 专有名词科普版
  */
 async function getFinancialKnowledge(
   profile: PersonalityProfile,
   scores: GameScores
 ): Promise<string[]> {
-  console.log(">>> [DEBUG] 生成金融知识列表...");
+  console.log(">>> [DEBUG] 生成金融专有名词知识列表...");
   
   try {
     const apiUrl = "https://api-inference.modelscope.cn/v1";
@@ -247,15 +246,19 @@ async function getFinancialKnowledge(
     }
     
     const prompt = `
-      根据玩家在模拟交易中表现出的认知偏差【${profile.primaryBias}】和收益率【${scores.returnRate}%】，
-      请生成5条与本次游戏相关的金融知识点。
-      
-      要求：
-      1. 每条知识点30-50字，简洁易懂
-      2. 包含行为金融学概念科普
-      3. 包含实用的投资策略建议
-      4. 用JSON数组格式返回，例如：["知识点1", "知识点2", ...]
-      5. 只返回JSON数组，不要其他内容
+你是一位金融学教授，请根据玩家表现出的【${profile.primaryBias}】倾向，生成5个金融专业术语的科普。
+
+要求：
+1. 每条必须是一个具体的金融专有名词（如：夏普比率、熔断机制、杠杆率、波动率微笑、均值回归等）
+2. 格式："【术语名】：定义 + 一句话联系玩家表现"
+3. 每条40-60字，学术但不晦涩
+4. 必须包含至少2个与行为金融/投资心理相关的术语
+5. 用JSON数组格式返回，例如：["【夏普比率】：衡量...","【熔断机制】：当..."]
+6. 只返回JSON数组，不要其他内容
+
+禁止：
+- 禁止返回"止损"、"分散投资"等过于基础的建议
+- 禁止返回"保持冷静"等心灵鸡汤
     `;
     
     const response = await fetch(`${apiUrl}/chat/completions`, {
@@ -267,12 +270,12 @@ async function getFinancialKnowledge(
       body: JSON.stringify({
         model: apiModel,
         messages: [
-          { role: "system", content: "你是金融教育专家，擅长用通俗语言解释复杂的金融概念。只返回JSON数组格式。" },
+          { role: "system", content: "你是金融学教授，擅长用严谨但通俗的语言解释专业金融术语。只返回JSON数组格式。" },
           { role: "user", content: prompt }
         ],
         stream: false
       }),
-      signal: AbortSignal.timeout(20000) // 增加到20秒，减少超时
+      signal: AbortSignal.timeout(20000)
     });
     
     if (!response.ok) {
@@ -284,7 +287,6 @@ async function getFinancialKnowledge(
     };
     
     const content = result.choices[0].message.content.trim();
-    // 尝试解析 JSON
     const jsonMatch = content.match(/\[[\s\S]*\]/);
     if (jsonMatch) {
       const parsed = JSON.parse(jsonMatch[0]);
@@ -301,28 +303,27 @@ async function getFinancialKnowledge(
 }
 
 /**
- * 默认金融知识（当 API 失败时使用）
+ * 默认金融知识（当 API 失败时使用）- 专有名词版
  */
 function getDefaultKnowledge(bias: string): string[] {
   const baseKnowledge = [
-    "损失厌恶：人们对损失的痛苦感受约是同等收益快乐的2倍，这导致投资者常常死守亏损仓位。",
-    "锚定效应：投资者容易被买入价格'锚定'，忽视市场基本面变化，错失止损或加仓时机。",
-    "确认偏差：我们倾向于寻找支持自己观点的信息，忽略相反证据，导致决策盲区。",
-    "羊群效应：跟随大众买卖看似安全，但往往在市场顶部追高、底部杀跌。",
-    "止损策略：设定固定比例（如8%）的止损线，用纪律战胜情绪，保护本金。"
+    "【损失厌恶 Loss Aversion】：诺贝尔奖得主卡尼曼发现，损失带来的痛苦是同等收益快乐的2.5倍，这解释了为何散户总是"割肉难"。",
+    "【锚定效应 Anchoring】：投资者会被最初获取的信息（如买入价）"锚定"，导致无法客观评估当前价值，错失最佳出场时机。",
+    "【处置效应 Disposition Effect】：投资者倾向于过早卖出盈利股票、过久持有亏损股票，本质是损失厌恶与心理账户的组合作用。",
+    "【均值回归 Mean Reversion】：价格终将回归其长期均值，过度追涨杀跌往往是在与这一统计规律对赌。",
+    "【夏普比率 Sharpe Ratio】：衡量每承担一单位风险所获得的超额回报，数值越高说明风险调整后的收益越优。"
   ];
   
-  // 根据玩家的认知偏差，调整知识点顺序
   if (bias.includes("损失厌恶")) {
-    return [baseKnowledge[0], baseKnowledge[4], ...baseKnowledge.slice(1, 4)];
+    return [baseKnowledge[0], baseKnowledge[2], baseKnowledge[3], baseKnowledge[1], baseKnowledge[4]];
   } else if (bias.includes("锚定")) {
-    return [baseKnowledge[1], baseKnowledge[4], baseKnowledge[0], baseKnowledge[2], baseKnowledge[3]];
+    return [baseKnowledge[1], baseKnowledge[0], baseKnowledge[2], baseKnowledge[4], baseKnowledge[3]];
   }
   return baseKnowledge;
 }
 
 /**
- * AI 评价生成函数：采用四板块教育复盘架构
+ * AI 评价生成函数：自由体叙事风格
  */
 async function getAIEvaluation(
   profile: PersonalityProfile, 
@@ -330,45 +331,39 @@ async function getAIEvaluation(
   scores: GameScores,
   trade: SignificantTrade 
 ): Promise<string> {
-  console.log(">>> [STRICT DEBUG] 启动教育复盘模式 Fetch...");
+  console.log(">>> [STRICT DEBUG] 启动自由体复盘模式...");
   const start = Date.now();
   
+  // 根据收益率动态调整语气
+  const returnNum = parseFloat(scores.returnRate);
+  const toneHint = returnNum > 10 ? "略带赞赏但保持警醒" : returnNum < -10 ? "温和安慰但直击要害" : "中立客观带点冷幽默";
+  
   const prompt = `
-    你是一位精通行为金融学与量化投资的资深导师。请根据以下数据，为玩家生成一份深度复盘报告。
+你是一位行为金融学导师，请为这位玩家写一段**自由体**复盘点评。
 
-    【玩家统计数据】
-    - 最终收益率：${scores.returnRate}%
-    - 核心性格标签：${profile.label}
-    - 认知偏差：${profile.primaryBias}
-    - 决策平均耗时：${(features.avgHesitation / 1000).toFixed(2)}s
-    - 损失厌恶表现：在亏损时坚持了 ${features.lossAversionCount} 次
+【原始数据】
+收益率：${scores.returnRate}% | 性格：${profile.label} | 偏差：${profile.primaryBias}
+决策耗时均值：${(features.avgHesitation / 1000).toFixed(1)}s | 亏损坚持次数：${features.lossAversionCount}
+关键交易：${trade.ticker} ${trade.action} (盈亏${trade.pnlRate}%)，背景：${trade.newsContext}
 
-    【关键交易复盘 (至暗时刻)】
-    - 标的：${trade.ticker}
-    - 操作：${trade.action}
-    - 该笔盈亏：${trade.pnlRate}%
-    - 触发环境：${trade.newsContext}
+【写作要求】
+- 总字数 200-280 字，语气：${toneHint}
+- 不要使用"板块一/二/三"这类死板结构，用自然段落流畅叙事
+- 必须包含：1个针对玩家数据的个性化洞察 + 1个行为金融学概念科普 + 1句收尾箴言
+- 科普内容要结合玩家的具体表现（如决策速度、坚持亏损等），不要泛泛而谈
+- 箴言要有新意，避免"投资是修行"、"敬畏市场"等陈词滥调
+- 可以适当调侃玩家，但要有分寸感
 
-    请按照以下板块撰写点评（总字数 250 字以内，语气幽默且专业）：
-
-     🍃 导师的开场白 :
-    根据 ${scores.returnRate}% 的收益率给予专业且带点幽默的安慰或肯定。强调模拟环境是试错的最好沙盒。
-
-     🕵️ 人性镜像 :
-    科普行为金融学概念：结合 ${profile.primaryBias}，解释该心理偏差如何具体影响了玩家的资金曲线。
-
-     🎯 决策高光/至暗时刻 :
-    分析那笔 ${trade.ticker} 的操作。指出玩家当时是否被杂音干扰，并科普一个相关的投资知识点（如止损策略、信噪比或沉没成本）。
-
-     🕯️ 导师的寄语 :
-    给出一句理财箴言，强调“投资不是为了证明聪明，而是为了修炼自律”。
+【禁止事项】
+- 禁止出现"首先/其次/最后"、"总的来说"、"总而言之"等套话
+- 禁止复读我给你的数据原文（如"您的收益率是X%"）
+- 禁止使用超过2个emoji
+- 禁止使用"板块"、"模块"等结构性词汇
   `;
 
   try {
-    // 魔搭创空间推理 API 配置
     const apiUrl = "https://api-inference.modelscope.cn/v1";
-    const apiModel = "Qwen/Qwen2.5-72B-Instruct"; // 魔搭免费可用的模型
-    // 尝试多个可能的环境变量名（包括用户自定义的 FinMindKey）
+    const apiModel = "Qwen/Qwen2.5-72B-Instruct";
     const apiKey = process.env.FinMindKey?.trim() 
       || process.env.MODELSCOPE_API_TOKEN?.trim() 
       || process.env.LLM_KEY?.trim()
@@ -389,7 +384,7 @@ async function getAIEvaluation(
       body: JSON.stringify({
         model: apiModel,
         messages: [
-          { role: "system", content: "你是一个洞察人性的量化金融心理学家，旨在通过复盘教导玩家。" },
+          { role: "system", content: "你是一个洞察人性的行为金融学导师，文风犀利但不刻薄，擅长用故事化的叙述帮助玩家反思。" },
           { role: "user", content: prompt }
         ],
         stream: false
@@ -413,8 +408,7 @@ async function getAIEvaluation(
     const errorMessage = error instanceof Error ? error.message : String(error);
     console.error(`>>> [FAIL] AI 接口崩溃: ${errorMessage}`);
     
-    // 临时显示具体错误信息以便调试
-    return `🕯️ 导师寄语\n导师暂时无言。\n\n[调试信息] ${errorMessage}`;
+    return `导师暂时无言。\n\n[调试信息] ${errorMessage}`;
   }
 }
 
@@ -434,20 +428,16 @@ export async function POST(request: Request): Promise<NextResponse> {
       return NextResponse.json({ success: false, error: "未找到会话数据" }, { status: 404 });
     }
 
-    // ✅ 修复 1: 必须先声明 decisions 变量
     const decisions: UserDecision[] = gameData.decisions;
 
-    // ✅ 修复 2: 安全地处理 ProcessedDecision
-    // 如果你的 store 里存的时候没有 pnl，这里需要手动 map 出来，否则 reduce 会报错
     const processedDecisions: ProcessedDecision[] = decisions.map(d => {
-      // 💡 关键：使用强制类型转换（非 any）来获取可能隐藏在数据中的 ticker
       const raw = d as unknown as ProcessedDecision;
       
       return {
-        ...d, // 继承 action, hesitationMs, currentPrice 等原始属性
-        ticker: raw.ticker || "未知标的", // 补齐缺失的 ticker
-        pnl: raw.pnl || 0,                 // 补齐 pnl
-        relatedNewsContent: raw.relatedNewsContent || "市场波动干扰" // 补齐新闻背景
+        ...d,
+        ticker: raw.ticker || "未知标的",
+        pnl: raw.pnl || 0,
+        relatedNewsContent: raw.relatedNewsContent || "市场波动干扰"
       };
     });
 
@@ -460,7 +450,6 @@ export async function POST(request: Request): Promise<NextResponse> {
     };
 
     if (processedDecisions.length > 0) {
-      // 💡 使用严格类型的 reduce 寻找 PnL 最低值
       const worst = processedDecisions.reduce((prev, current) => {
         return (current.pnl < prev.pnl) ? current : prev;
       });
@@ -469,17 +458,14 @@ export async function POST(request: Request): Promise<NextResponse> {
         ticker: worst.ticker || "未知标的",
         action: worst.action,
         pnl: worst.pnl,
-        // 💡 盈亏率公式: $$ PnL\_Rate = \frac{PnL}{Initial\_Cash} \times 100\% $$
         pnlRate: ((worst.pnl / initialCash) * 100).toFixed(2),
         newsContext: worst.relatedNewsContent || "市场噪音干扰"
       };
     }
 
-    // 2. 提取特征（使用原始 decisions）
     const features: ExtractedFeatures = extractFeatures(decisions);
     const profile: PersonalityProfile = generateProfile(features);
     
-    // 3. 统计计算
     const avgHesitation = decisions.reduce((acc: number, d: UserDecision) => acc + d.hesitationMs, 0) / (decisions.length || 1);
     const returnRate = (((finalCash - initialCash) / initialCash) * 100).toFixed(2);
 
@@ -489,7 +475,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       decisiveness: avgHesitation < 5000 ? "果断" : "犹豫"
     };
 
-    // 4. 并行获取教育型 AI 点评和金融知识
+    // 并行获取 AI 点评和金融知识
     const [aiReportText, knowledgeList] = await Promise.all([
       getAIEvaluation(profile, features, scores, worstTrade),
       getFinancialKnowledge(profile, scores)
@@ -501,10 +487,9 @@ export async function POST(request: Request): Promise<NextResponse> {
       rawDecisions: decisions,
       scores,
       aiReport: aiReportText,
-      knowledgeList // 新增：金融知识列表
+      knowledgeList
     };
 
-    // 5. 清理内存，防止内存泄漏
     delete sessionStore[sessionId]; 
     console.log(`[End API] 玩家 ${sessionId} 结算完成并生成教育报告。`);
 
