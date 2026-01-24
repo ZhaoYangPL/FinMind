@@ -269,13 +269,18 @@ async function getAIEvaluation(
   `;
 
   try {
-    const apiUrl = process.env.LLM_API_URL?.trim() || "https://api.deepseek.com";
-    const apiModel = process.env.LLM_MODEL?.trim() || "deepseek-chat";
+    // 优先使用魔搭官方 API，回退到 DeepSeek
+    const apiUrl = process.env.LLM_API_URL?.trim() || "https://api-inference.modelscope.cn/v1";
+    const apiModel = process.env.LLM_MODEL?.trim() || "deepseek-ai/DeepSeek-V3";
+    const apiKey = process.env.LLM_KEY?.trim();
+    
+    console.log(`>>> [DEBUG] API URL: ${apiUrl}, Model: ${apiModel}, Key exists: ${!!apiKey}`);
+    
     const response = await fetch(`${apiUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${process.env.LLM_KEY?.trim()}`
+        "Authorization": `Bearer ${apiKey}`
       },
       body: JSON.stringify({
         model: apiModel,
