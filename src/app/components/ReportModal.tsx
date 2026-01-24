@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ExtractedFeatures, PersonalityProfile } from '../api/game/utils/analyzer';
 import { UserDecision } from '../api/game/store'; 
 
@@ -26,8 +25,9 @@ interface ReportModalProps {
 }
 
 export default function ReportModal({ data, onClose }: ReportModalProps) {
-  const { profile, features, rawDecisions, scores, aiReport } = data;
+  const { profile, features, rawDecisions, scores, aiReport, knowledgeList } = data;
   const [showRawData, setShowRawData] = useState(false);
+  const [knowledgeOpen, setKnowledgeOpen] = useState(false);
 
   const radarMetrics: Metric[] = [
     { label: "逻辑一致性", value: features.logicMatchRate * 100 },
@@ -39,82 +39,173 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
 
   return (
     <div 
-      className="absolute inset-0 z-[200] bg-black/95 backdrop-blur-md overflow-hidden"
-      style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: 200,
+        backgroundColor: 'rgba(0,0,0,0.95)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '16px'
+      }}
     >
-      {/* 整个弹窗容器 - 使用绝对像素高度 */}
+      {/* 弹窗主体 */}
       <div 
-        className="absolute inset-4 bg-[#0d0d0d] border border-gray-800 shadow-2xl flex flex-col"
-        style={{ maxWidth: '1200px', margin: '16px auto' }}
+        style={{
+          width: '100%',
+          maxWidth: '1000px',
+          maxHeight: 'calc(100% - 32px)',
+          backgroundColor: '#0d0d0d',
+          border: '1px solid #333',
+          display: 'flex',
+          flexDirection: 'column',
+          position: 'relative'
+        }}
       >
-        {/* 固定头部区域 */}
-        <div className="flex-shrink-0 p-6 border-b border-gray-800 relative">
-          {/* Close 按钮 */}
+        {/* 固定头部 - Close按钮 */}
+        <div style={{ 
+          padding: '16px 24px', 
+          borderBottom: '1px solid #333',
+          position: 'relative',
+          flexShrink: 0
+        }}>
           <button 
-            onClick={onClose} 
-            className="absolute top-4 right-4 z-10 text-gray-400 hover:text-white bg-black/80 hover:bg-black px-3 py-1 border border-gray-700 transition-all cursor-pointer"
+            onClick={onClose}
+            style={{
+              position: 'absolute',
+              top: '16px',
+              right: '16px',
+              padding: '4px 12px',
+              backgroundColor: '#000',
+              color: '#888',
+              border: '1px solid #444',
+              cursor: 'pointer',
+              fontSize: '12px'
+            }}
           >
             X CLOSE
           </button>
-
-          {/* 顶部：性格标签 */}
-          <div className="pr-24">
-            <h1 className="text-3xl font-black italic text-white uppercase tracking-tighter">
-              {profile.label} (画像报告)
-            </h1>
-            <p className="text-gray-400 mt-2 text-sm leading-relaxed max-w-2xl">
-              <span className="text-blue-500 font-bold">性格分析：</span>
-              {profile.label === "直觉系赌徒" 
-                ? "你拥有极佳的市场嗅觉，决策速度惊人。但你的交易往往由'生理冲动'驱动而非理性逻辑。这种闪电式决策在黑天鹅降临时，会让你缺乏足够的避险缓冲空间。"
-                : "基于你在模拟环境中的多轮决策行为，你的交易风格趋向于系统化，表现出较强的逻辑自洽性。"}
-            </p>
-            <button 
-              onClick={() => setShowRawData(!showRawData)} 
-              className="text-[10px] text-blue-500 underline mt-2 cursor-pointer"
-            >
-              {showRawData ? '<- 返回灵魂画像' : '科学验证：查看原始决策明细'}
-            </button>
-          </div>
+          
+          <h1 style={{ 
+            fontSize: '28px', 
+            fontWeight: 900, 
+            color: '#fff',
+            fontStyle: 'italic',
+            marginRight: '100px'
+          }}>
+            {profile.label} (画像报告)
+          </h1>
+          <p style={{ color: '#888', fontSize: '14px', marginTop: '8px', maxWidth: '600px' }}>
+            <span style={{ color: '#3b82f6', fontWeight: 'bold' }}>性格分析：</span>
+            {profile.label === "直觉系赌徒" 
+              ? "你拥有极佳的市场嗅觉，决策速度惊人。但你的交易往往由'生理冲动'驱动而非理性逻辑。"
+              : "基于你在模拟环境中的多轮决策行为，你的交易风格趋向于系统化。"}
+          </p>
+          <button 
+            onClick={() => setShowRawData(!showRawData)}
+            style={{ color: '#3b82f6', fontSize: '10px', textDecoration: 'underline', marginTop: '8px', cursor: 'pointer', background: 'none', border: 'none' }}
+          >
+            {showRawData ? '返回灵魂画像' : '科学验证：查看原始决策明细'}
+          </button>
         </div>
 
-        {/* 可滚动的内容区域 */}
-        <div className="flex-1 overflow-y-auto p-6" style={{ minHeight: 0 }}>
-          <AnimatePresence mode="wait">
-            {!showRawData ? (
-              <div className="grid grid-cols-12 gap-6">
-                {/* 中部左侧：雷达图展示 */}
-                <div className="col-span-12 md:col-span-6 flex flex-col items-center bg-[#111] p-4 border border-gray-800">
-                  <RadarChart metrics={radarMetrics} />
-                </div>
-
-                {/* 中部右侧：5个方向的科学解释 */}
-                <div className="col-span-12 md:col-span-6 space-y-3">
-                  <h3 className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Dimension Definitions // 维度定义</h3>
-                  <div className="grid grid-cols-1 gap-2">
-                    <MetricInfo label="逻辑一致性" desc="衡量你的买卖行为是否与新闻逻辑影响（Impact）数学对齐。" />
-                    <MetricInfo label="抗噪能力" desc="衡量你在面对无关杂音（Noise）时的不动如山程度。" />
-                    <MetricInfo label="决策效率" desc="通过平均反应时间评估你处理突发信息时的吞吐量。" />
-                    <MetricInfo label="风险控制" desc="记录你死守亏损头寸的频率，即'损失厌恶'触发次数。" />
-                    <MetricInfo label="执行稳定性" desc="衡量多轮决策间逻辑的连贯性，识别是否存在情绪性操作。" />
-                  </div>
-                </div>
+        {/* 可滚动内容区 */}
+        <div style={{ 
+          flex: 1, 
+          overflowY: 'auto', 
+          padding: '24px',
+          minHeight: 0
+        }}>
+          {!showRawData ? (
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+              {/* 雷达图 */}
+              <div style={{ backgroundColor: '#111', padding: '16px', border: '1px solid #333', display: 'flex', justifyContent: 'center' }}>
+                <RadarChart metrics={radarMetrics} />
               </div>
-            ) : (
-              <RawDataTable decisions={rawDecisions} />
-            )}
-          </AnimatePresence>
+              {/* 维度解释 */}
+              <div>
+                <h3 style={{ fontSize: '10px', color: '#666', marginBottom: '12px', letterSpacing: '2px' }}>DIMENSION DEFINITIONS // 维度定义</h3>
+                <MetricInfo label="逻辑一致性" desc="衡量你的买卖行为是否与新闻逻辑影响数学对齐。" />
+                <MetricInfo label="抗噪能力" desc="衡量你在面对无关杂音时的不动如山程度。" />
+                <MetricInfo label="决策效率" desc="通过平均反应时间评估你处理突发信息时的吞吐量。" />
+                <MetricInfo label="风险控制" desc="记录你死守亏损头寸的频率，即损失厌恶触发次数。" />
+                <MetricInfo label="执行稳定性" desc="衡量多轮决策间逻辑的连贯性。" />
+              </div>
+            </div>
+          ) : (
+            <RawDataTable decisions={rawDecisions} />
+          )}
 
-          {/* AI 评价展示区 */}
-          <div className="mt-6 bg-gradient-to-br from-blue-900/20 to-transparent border border-blue-900/40 p-6">
-             <div className="flex items-center gap-3 mb-3">
-               <div className="w-2 h-2 bg-blue-500 animate-pulse" />
-               <span className="text-blue-500 text-xs font-black uppercase tracking-widest">AI Mentor Analysis // AI 深度复盘</span>
-             </div>
-             <div className="text-gray-200 font-serif italic text-base leading-relaxed">
-               你的资产在风暴中变动了 <span className="text-blue-400 font-bold">{scores.returnRate}%</span>。
-               {aiReport || "导师正在整理复盘笔记..."}
-             </div>
+          {/* AI复盘区 */}
+          <div style={{ 
+            marginTop: '24px', 
+            padding: '20px', 
+            background: 'linear-gradient(135deg, rgba(59,130,246,0.1) 0%, transparent 100%)',
+            border: '1px solid rgba(59,130,246,0.3)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
+              <div style={{ width: '8px', height: '8px', backgroundColor: '#3b82f6', borderRadius: '50%' }} />
+              <span style={{ color: '#3b82f6', fontSize: '10px', fontWeight: 'bold', letterSpacing: '2px' }}>AI MENTOR ANALYSIS // AI深度复盘</span>
+            </div>
+            <p style={{ color: '#ddd', fontStyle: 'italic', lineHeight: 1.8 }}>
+              你的资产在风暴中变动了 <span style={{ color: '#60a5fa', fontWeight: 'bold' }}>{scores.returnRate}%</span>。
+              {aiReport || "导师正在整理复盘笔记..."}
+            </p>
           </div>
+
+          {/* 金融知识点 - 使用原生details/summary */}
+          {knowledgeList && knowledgeList.length > 0 && (
+            <div style={{ 
+              marginTop: '24px', 
+              background: 'linear-gradient(135deg, rgba(34,197,94,0.1) 0%, transparent 100%)',
+              border: '1px solid rgba(34,197,94,0.3)'
+            }}>
+              <div 
+                onClick={() => setKnowledgeOpen(!knowledgeOpen)}
+                style={{ 
+                  padding: '16px 20px', 
+                  cursor: 'pointer',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  userSelect: 'none'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ width: '8px', height: '8px', backgroundColor: '#22c55e', borderRadius: '50%' }} />
+                  <span style={{ color: '#22c55e', fontSize: '10px', fontWeight: 'bold', letterSpacing: '2px' }}>
+                    FINANCIAL KNOWLEDGE // 本局涉及知识点 ({knowledgeList.length})
+                  </span>
+                </div>
+                <span style={{ color: '#22c55e', transform: knowledgeOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }}>▼</span>
+              </div>
+              
+              {knowledgeOpen && (
+                <div style={{ padding: '0 20px 20px' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid rgba(34,197,94,0.3)' }}>
+                        <th style={{ padding: '8px', textAlign: 'left', color: 'rgba(34,197,94,0.7)', width: '40px' }}>#</th>
+                        <th style={{ padding: '8px', textAlign: 'left', color: 'rgba(34,197,94,0.7)' }}>知识点内容</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {knowledgeList.map((knowledge, index) => (
+                        <tr key={index} style={{ borderBottom: '1px solid rgba(34,197,94,0.15)' }}>
+                          <td style={{ padding: '12px 8px', color: '#22c55e', fontWeight: 'bold' }}>{index + 1}</td>
+                          <td style={{ padding: '12px 8px', color: '#ccc', lineHeight: 1.6 }}>{knowledge}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -123,15 +214,20 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
 
 function MetricInfo({ label, desc }: { label: string, desc: string }) {
   return (
-    <div className="group bg-[#1a1a1a] hover:bg-[#222] p-3 border-l-2 border-gray-700 hover:border-blue-500 transition-all">
-      <p className="text-xs font-bold text-gray-200 mb-1">{label}</p>
-      <p className="text-[10px] text-gray-500 leading-tight">{desc}</p>
+    <div style={{ 
+      backgroundColor: '#1a1a1a', 
+      padding: '12px', 
+      marginBottom: '8px',
+      borderLeft: '2px solid #444'
+    }}>
+      <p style={{ fontSize: '12px', fontWeight: 'bold', color: '#ddd', marginBottom: '4px' }}>{label}</p>
+      <p style={{ fontSize: '10px', color: '#666' }}>{desc}</p>
     </div>
   );
 }
 
 function RadarChart({ metrics }: { metrics: Metric[] }) {
-  const size = 280;
+  const size = 260;
   const center = size / 2;
   const radius = center * 0.7;
   const angleStep = (Math.PI * 2) / metrics.length;
@@ -143,7 +239,7 @@ function RadarChart({ metrics }: { metrics: Metric[] }) {
   }).join(" ");
 
   return (
-    <svg width={size} height={size} className="overflow-visible">
+    <svg width={size} height={size} style={{ overflow: 'visible' }}>
       {[0.2, 0.4, 0.6, 0.8, 1].map(r => (
         <circle key={r} cx={center} cy={center} r={radius * r} fill="none" stroke="#333" strokeDasharray="4" />
       ))}
@@ -161,23 +257,23 @@ function RadarChart({ metrics }: { metrics: Metric[] }) {
 
 function RawDataTable({ decisions }: { decisions: UserDecision[] }) {
   return (
-    <div className="bg-[#111] p-4 border border-gray-800 max-h-[300px] overflow-y-auto">
-      <table className="w-full text-[11px] text-left">
+    <div style={{ backgroundColor: '#111', padding: '16px', border: '1px solid #333', maxHeight: '300px', overflowY: 'auto' }}>
+      <table style={{ width: '100%', fontSize: '11px', borderCollapse: 'collapse' }}>
         <thead>
-          <tr className="text-gray-500 uppercase border-b border-gray-800">
-            <th className="p-2">事件ID</th>
-            <th className="p-2">操作</th>
-            <th className="p-2">反应时</th>
-            <th className="p-2">盈亏比</th>
+          <tr style={{ borderBottom: '1px solid #333' }}>
+            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>事件ID</th>
+            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>操作</th>
+            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>反应时</th>
+            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>盈亏比</th>
           </tr>
         </thead>
         <tbody>
           {decisions.map((d, i) => (
-            <tr key={i} className="border-b border-gray-900 hover:bg-white/5">
-              <td className="p-2 text-blue-500 font-mono">{d.newsId}</td>
-              <td className={`p-2 font-bold ${d.action === 'BUY' ? 'text-green-500' : d.action === 'SELL' ? 'text-red-500' : 'text-gray-500'}`}>{d.action}</td>
-              <td className="p-2">{d.hesitationMs}ms</td>
-              <td className={`p-2 ${d.pnlPercent >= 0 ? 'text-green-500' : 'text-red-500'}`}>{d.pnlPercent}%</td>
+            <tr key={i} style={{ borderBottom: '1px solid #222' }}>
+              <td style={{ padding: '8px', color: '#3b82f6', fontFamily: 'monospace' }}>{d.newsId}</td>
+              <td style={{ padding: '8px', fontWeight: 'bold', color: d.action === 'BUY' ? '#22c55e' : d.action === 'SELL' ? '#ef4444' : '#666' }}>{d.action}</td>
+              <td style={{ padding: '8px', color: '#888' }}>{d.hesitationMs}ms</td>
+              <td style={{ padding: '8px', color: d.pnlPercent >= 0 ? '#22c55e' : '#ef4444' }}>{d.pnlPercent}%</td>
             </tr>
           ))}
         </tbody>
