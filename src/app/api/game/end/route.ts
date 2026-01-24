@@ -272,8 +272,9 @@ async function getAIEvaluation(
     // 魔搭创空间推理 API 配置
     const apiUrl = "https://api-inference.modelscope.cn/v1";
     const apiModel = "Qwen/Qwen2.5-72B-Instruct"; // 魔搭免费可用的模型
-    // 尝试多个可能的环境变量名
-    const apiKey = process.env.MODELSCOPE_API_TOKEN?.trim() 
+    // 尝试多个可能的环境变量名（包括用户自定义的 FinMindKey）
+    const apiKey = process.env.FinMindKey?.trim() 
+      || process.env.MODELSCOPE_API_TOKEN?.trim() 
       || process.env.LLM_KEY?.trim()
       || process.env.ACCESS_TOKEN?.trim();
     
@@ -316,9 +317,8 @@ async function getAIEvaluation(
     const errorMessage = error instanceof Error ? error.message : String(error);
     console.error(`>>> [FAIL] AI 接口崩溃: ${errorMessage}`);
     
-    return errorMessage.includes("timeout") 
-      ? "🕯️ 导师寄语\n导师由于网络阻塞暂时断线，但他对你的表现报以冷笑。" 
-      : "🕯️ 导师寄语\n导师由于链路波动暂时无言。";
+    // 临时显示具体错误信息以便调试
+    return `🕯️ 导师寄语\n导师暂时无言。\n\n[调试信息] ${errorMessage}`;
   }
 }
 
