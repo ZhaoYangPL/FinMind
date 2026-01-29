@@ -24,10 +24,17 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
+# 创建 nextjs 用户（魔搭平台会以此用户运行）
+RUN addgroup -g 1001 nodejs && \
+    adduser -u 1001 -G nodejs -s /bin/sh -D nextjs
+
 # 复制构建产物
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
+
+# 设置目录权限
+RUN chown -R nextjs:nodejs /app
 
 # 暴露端口
 EXPOSE 7860
