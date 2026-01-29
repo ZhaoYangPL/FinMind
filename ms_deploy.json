@@ -1,0 +1,10 @@
+{
+  "name": "FinMind",
+  "description": "财智心镜 - 投资心理模拟游戏",
+  "sdk_type": "docker",
+  "port": 7860,
+  "resource_configuration": {
+    "cpu": 2,
+    "memory": 4096
+  }
+}

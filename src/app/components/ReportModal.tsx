@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from 'react';
-import { ExtractedFeatures, PersonalityProfile } from '../api/game/utils/analyzer';
-import { UserDecision } from '../api/game/store'; 
+import { ExtractedFeatures, PersonalityProfile } from '../types/game';
+import { UserDecision } from '../types/game'; 
 
 interface Metric {
   label: string;

@@ -5,15 +5,17 @@ export default function TopDashboard({
 	entryPrice,
 	currentPrice,
 	cash,
+	id,
 }: {
 	totalPL: number | null;
 	entryPrice: number | null;
 	currentPrice: number;
 	cash: number;
+	id?: string;
 }) {
 	const plColor = (totalPL ?? 0) >= 0 ? 'text-[#00ff88]' : 'text-[#ff3366]';
 	return (
-		<header className="w-full h-14 flex items-center gap-6 overflow-hidden border-b border-[#1f1f1f] px-4">
+		<header id={id} className="w-full h-14 flex items-center gap-6 overflow-hidden border-b border-[#1f1f1f] px-4">
 			<div className="w-full">
 				<div className="ticker text-[14px] font-mono text-gray-200">
 					<span className="mr-8">总盈亏：<span className={plColor}>{totalPL !== null ? `${totalPL.toFixed(2)} %` : '—'}</span></span>

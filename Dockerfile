@@ -24,22 +24,27 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
-# 创建非 root 用户
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
+# 创建 nextjs 用户（魔搭平台会以此用户运行）
+RUN addgroup -g 1001 nodejs && \
+    adduser -u 1001 -G nodejs -s /bin/sh -D nextjs
 
 # 复制构建产物
 COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
 
-USER nextjs
+# 设置目录权限
+RUN chown -R nextjs:nodejs /app
 
 # 暴露端口
 EXPOSE 7860
 
 ENV PORT=7860
 ENV HOSTNAME="0.0.0.0"
+
+# 魔搭 API 默认配置（运行时 ACCESS_TOKEN 由创空间自动注入）
+ENV LLM_API_URL="https://api-inference.modelscope.cn/v1"
+ENV LLM_MODEL="Qwen/Qwen2.5-72B-Instruct"
 
 # 启动应用
 CMD ["node", "server.js"]
