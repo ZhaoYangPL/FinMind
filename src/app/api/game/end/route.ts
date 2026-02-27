@@ -48,7 +48,8 @@ async function getFinancialKnowledge(
 
     const apiUrl = process.env.LLM_API_URL?.replace(/\/+$/, '') || "https://api-inference.modelscope.cn/v1";
     const apiModel = process.env.LLM_MODEL || "Qwen/Qwen2.5-72B-Instruct";
-    const apiKey = process.env.APIKey?.trim() 
+    const apiKey = process.env.FinMindKey?.trim() 
+      || process.env.APIKey?.trim()
       || process.env.MODELSCOPE_API_TOKEN?.trim() 
       || process.env.LLM_KEY?.trim()
       || process.env.ACCESS_TOKEN?.trim();
@@ -207,7 +208,8 @@ async function getAIEvaluation(
   try {
     const apiUrl = process.env.LLM_API_URL?.replace(/\/+$/, '') || "https://api-inference.modelscope.cn/v1";
     const apiModel = process.env.LLM_MODEL || "Qwen/Qwen2.5-72B-Instruct";
-    const apiKey = process.env.APIKey?.trim() 
+    const apiKey = process.env.FinMindKey?.trim() 
+      || process.env.APIKey?.trim()
       || process.env.MODELSCOPE_API_TOKEN?.trim() 
       || process.env.LLM_KEY?.trim()
       || process.env.ACCESS_TOKEN?.trim();
