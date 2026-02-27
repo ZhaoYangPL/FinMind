@@ -39,8 +39,7 @@ async function callModelScopeAPI(
     "Qwen/Qwen2.5-72B-Instruct",
     "Qwen/Qwen2.5-32B-Instruct",
     "Qwen/Qwen2.5-14B-Instruct",
-    "Qwen/Qwen2.5-7B-Instruct",
-    "Qwen/Qwen2.5-Math-72B-Instruct" // 备选
+    "Qwen/Qwen2.5-7B-Instruct"
   ].filter((m): m is string => !!m && m.trim().length > 0);
   
   // 去重
