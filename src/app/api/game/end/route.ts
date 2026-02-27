@@ -25,6 +25,85 @@ interface ProcessedDecision extends UserDecision {
 }
 
 /**
+ * 通用 ModelScope API 调用函数 (带自动重试和模型回退)
+ */
+async function callModelScopeAPI(
+  prompt: string, 
+  systemPrompt: string, 
+  apiKey: string, 
+  apiUrl: string
+): Promise<string> {
+  // 定义尝试的模型列表：优先使用配置的模型，然后降级尝试
+  const candidateModels = [
+    process.env.LLM_MODEL,
+    "Qwen/Qwen2.5-72B-Instruct",
+    "Qwen/Qwen2.5-32B-Instruct",
+    "Qwen/Qwen2.5-14B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "Qwen/Qwen2.5-Math-72B-Instruct" // 备选
+  ].filter((m): m is string => !!m && m.trim().length > 0);
+  
+  // 去重
+  const uniqueModels = Array.from(new Set(candidateModels));
+  
+  let lastError: Error | null = null;
+
+  for (const model of uniqueModels) {
+    try {
+      console.log(`>>> [DEBUG] 尝试调用模型: ${model}...`);
+      const response = await fetch(`${apiUrl}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: model,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: prompt }
+          ],
+          stream: false
+        }),
+        signal: AbortSignal.timeout(30000) // 30s 超时
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.warn(`>>> [WARN] 模型 ${model} 调用失败 (HTTP ${response.status}): ${errorText}`);
+        lastError = new Error(`HTTP ${response.status}: ${errorText}`);
+        
+        // 如果是 400 (Bad Request, 通常是模型不支持), 404 (Not Found), 503 (Service Unavailable)
+        // 则尝试下一个模型
+        if ([400, 404, 503, 500].includes(response.status)) {
+             continue;
+        }
+        // 其他错误 (如 401 Auth Error) 直接抛出，不重试
+        throw lastError;
+      }
+
+      const result = await response.json() as { 
+        choices: Array<{ message: { content: string } }> 
+      };
+      
+      if (!result.choices || result.choices.length === 0) {
+        throw new Error("API 返回了空的选择列表");
+      }
+
+      console.log(`>>> [SUCCESS] 模型 ${model} 调用成功`);
+      return result.choices[0].message.content;
+
+    } catch (error) {
+      console.warn(`>>> [WARN] 模型 ${model} 发生异常:`, error);
+      lastError = error instanceof Error ? error : new Error(String(error));
+      // 继续尝试下一个模型
+    }
+  }
+  
+  throw lastError || new Error("所有可用模型均调用失败，请检查网络或 Token");
+}
+
+/**
  * 生成本次游戏涉及的金融知识列表 - 专有名词科普版
  */
 async function getFinancialKnowledge(
@@ -47,7 +126,7 @@ async function getFinancialKnowledge(
       : "主要基于技术面波动交易，未触发重大新闻事件";
 
     const apiUrl = process.env.LLM_API_URL?.replace(/\/+$/, '') || "https://api-inference.modelscope.cn/v1";
-    const apiModel = process.env.LLM_MODEL || "Qwen/Qwen2.5-72B-Instruct";
+    // const apiModel = process.env.LLM_MODEL || "Qwen/Qwen2.5-72B-Instruct"; // 已在 callModelScopeAPI 中处理
     const apiKey = process.env.FinMindKey?.trim() 
       || process.env.APIKey?.trim()
       || process.env.MODELSCOPE_API_TOKEN?.trim() 
@@ -80,32 +159,13 @@ async function getFinancialKnowledge(
 - 禁止返回"止损"、"分散投资"等过于基础的建议
     `;
     
-    const response = await fetch(`${apiUrl}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: apiModel,
-        messages: [
-          { role: "system", content: "你是金融学教授，擅长用严谨但通俗的语言解释专业金融术语。只返回JSON数组格式。" },
-          { role: "user", content: prompt }
-        ],
-        stream: false
-      }),
-      signal: AbortSignal.timeout(20000)
-    });
+    const content = await callModelScopeAPI(
+      prompt,
+      "你是金融学教授，擅长用严谨但通俗的语言解释专业金融术语。只返回JSON数组格式。",
+      apiKey,
+      apiUrl
+    );
     
-    if (!response.ok) {
-      return getDefaultKnowledge(profile.primaryBias);
-    }
-    
-    const result = await response.json() as { 
-      choices: Array<{ message: { content: string } }> 
-    };
-    
-    const content = result.choices[0].message.content.trim();
     const jsonMatch = content.match(/\[[\s\S]*\]/);
     if (jsonMatch) {
       const parsed = JSON.parse(jsonMatch[0]);
@@ -207,47 +267,28 @@ async function getAIEvaluation(
 
   try {
     const apiUrl = process.env.LLM_API_URL?.replace(/\/+$/, '') || "https://api-inference.modelscope.cn/v1";
-    const apiModel = process.env.LLM_MODEL || "Qwen/Qwen2.5-72B-Instruct";
+    // const apiModel = process.env.LLM_MODEL || "Qwen/Qwen2.5-72B-Instruct"; // 已在 callModelScopeAPI 中处理
     const apiKey = process.env.FinMindKey?.trim() 
       || process.env.APIKey?.trim()
       || process.env.MODELSCOPE_API_TOKEN?.trim() 
       || process.env.LLM_KEY?.trim()
       || process.env.ACCESS_TOKEN?.trim();
     
-    console.log(`>>> [DEBUG] Using LLM API: ${apiUrl}, Model: ${apiModel}, Key exists: ${!!apiKey}`);
+    console.log(`>>> [DEBUG] Using LLM API: ${apiUrl}, Key exists: ${!!apiKey}`);
     
     if (!apiKey) {
       throw new Error("未找到 API Token，请在创空间设置中配置 MODELSCOPE_API_TOKEN 环境变量");
     }
     
-    const response = await fetch(`${apiUrl}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: apiModel,
-        messages: [
-          { role: "system", content: "你是一位严谨、专业的行为金融学教授，致力于通过客观理性的分析帮助玩家提升认知。你的风格富有教育性和知识性，兼具适度的娱乐性，但绝不使用过度的比喻或讽刺。当玩家表现不佳时，你会给予温暖的鼓励。" },
-          { role: "user", content: prompt }
-        ],
-        stream: false
-      }),
-      signal: AbortSignal.timeout(15000) 
-    });
+    const content = await callModelScopeAPI(
+      prompt,
+      "你是一位严谨、专业的行为金融学教授，致力于通过客观理性的分析帮助玩家提升认知。你的风格富有教育性和知识性，兼具适度的娱乐性，但绝不使用过度的比喻或讽刺。当玩家表现不佳时，你会给予温暖的鼓励。",
+      apiKey,
+      apiUrl
+    );
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(`HTTP ${response.status}: ${errorText}`);
-    }
-
-    const result = await response.json() as { 
-      choices: Array<{ message: { content: string } }> 
-    };
-    
     console.log(`>>> [SUCCESS] AI 响应耗时: ${Date.now() - start}ms`);
-    return result.choices[0].message.content;
+    return content;
 
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : String(error);
