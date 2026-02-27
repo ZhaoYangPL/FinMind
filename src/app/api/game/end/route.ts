@@ -35,11 +35,13 @@ async function callModelScopeAPI(
 ): Promise<string> {
   // 定义尝试的模型列表：优先使用配置的模型，然后降级尝试
   const candidateModels = [
-    (typeof process !== "undefined" && process.env.LLM_MODEL) || "",
+    process.env.LLM_MODEL,
     "Qwen/Qwen2.5-72B-Instruct",
     "Qwen/Qwen2.5-32B-Instruct",
     "Qwen/Qwen2.5-14B-Instruct",
-    "Qwen/Qwen2.5-7B-Instruct"
+    "Qwen/Qwen2.5-7B-Instruct",
+    "qwen-plus", // 通义千问-Plus
+    "qwen-turbo" // 通义千问-Turbo
   ].filter((m): m is string => !!m && m.trim().length > 0);
   
   // 去重
