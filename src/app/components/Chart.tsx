@@ -172,8 +172,14 @@ export default function Chart({ data }: { data: CandleItem[] }) {
         chartInstanceRef.current = chart;
 
         const options: DeepPartial<CandlestickSeriesOptions> = {
-            upColor: '#00ff88',
-            downColor: '#ff3366',
+            // 阳线（上涨）：全部红色
+            upColor: '#ff3366',        // 实体颜色
+            borderUpColor: '#ff3366',  // 边框颜色
+            wickUpColor: '#ff3366',    // 影线颜色
+            // 阴线（下跌）：全部绿色
+            downColor: '#00ff88',        // 实体颜色
+            borderDownColor: '#00ff88',  // 边框颜色
+            wickDownColor: '#00ff88',    // 影线颜色
         };
 
         try {

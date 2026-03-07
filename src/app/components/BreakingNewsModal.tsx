@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 // 💡 1. 定义新闻项接口
@@ -27,10 +27,13 @@ export interface GameEvent {
 interface ModalProps {
   isOpen: boolean;
   eventData: GameEvent | null; // 💡 使用定义的接口代替 any
-  onDecision: (action: 'BUY' | 'SELL' | 'STAY') => void;
+  onDecision: (action: 'BUY' | 'SELL' | 'STAY', tradePct?: number) => void;
 }
 
 export default function BreakingNewsModal({ isOpen, eventData, onDecision }: ModalProps) {
+  const presetOptions = [25, 50, 75, 100];
+  const [tradePct, setTradePct] = useState(50);
+
   if (!isOpen || !eventData || !eventData.news[0]) return null;
 
   return (
@@ -56,18 +59,46 @@ export default function BreakingNewsModal({ isOpen, eventData, onDecision }: Mod
             </p>
           </div>
 
+          <div className="mb-6">
+            <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
+              <span>交易比例</span>
+              <span className="text-emerald-300 font-semibold">{tradePct}%</span>
+            </div>
+            <input
+              type="range"
+              aria-label="交易比例"
+              min={10}
+              max={100}
+              step={5}
+              value={tradePct}
+              onChange={(event) => setTradePct(Number(event.target.value))}
+              className="w-full accent-emerald-500"
+            />
+            <div className="flex gap-2 mt-3">
+              {presetOptions.map(option => (
+                <button
+                  key={option}
+                  onClick={() => setTradePct(option)}
+                  className={`px-2 py-1 text-xs font-bold border ${tradePct === option ? 'bg-emerald-500 text-black border-emerald-400' : 'border-gray-700 text-gray-300 hover:bg-gray-800'} transition-all`}
+                >
+                  {option}%
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-3 gap-4">
             <button 
-              onClick={() => onDecision('BUY')}
+              onClick={() => onDecision('BUY', tradePct / 100)}
               className="py-3 bg-red-600 hover:bg-red-700 text-white font-bold transition-all"
             >
-              紧急加仓
+              加仓 {tradePct}%
             </button>
             <button 
-              onClick={() => onDecision('SELL')}
+              onClick={() => onDecision('SELL', tradePct / 100)}
               className="py-3 bg-gray-100 hover:bg-white text-black font-bold transition-all"
             >
-              全部清仓
+              减仓 {tradePct}%
             </button>
             <button 
               onClick={() => onDecision('STAY')}

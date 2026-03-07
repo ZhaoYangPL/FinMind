@@ -134,16 +134,17 @@ export default function Page() {
   };
 
   // 💡 修复：更新 handleDecision 以使用新的 API
-  const handleDecision = (action: 'BUY' | 'SELL' | 'STAY') => {
+  const handleDecision = (action: 'BUY' | 'SELL' | 'STAY', tradePct = 1) => {
     const hesitation = Date.now() - modalStartTime.current;
     
     // 弹窗决策默认全仓 (100%)
-    if (action === 'BUY') trading.handleBuy(1.0);
-    if (action === 'SELL') trading.handleSell(1.0);
+    if (action === 'BUY') trading.handleBuy(tradePct);
+    if (action === 'SELL') trading.handleSell(tradePct);
 
     const decision: UserDecision = {
       newsId: activeModalEvent?.news[0].news_id || "UNKNOWN",
       action: action,
+  tradePct: action === 'STAY' ? 0 : tradePct,
       hesitationMs: hesitation,
       currentPrice: lastPrice,
       pnlPercent: trading.plPercent || 0,

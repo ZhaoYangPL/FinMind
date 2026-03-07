@@ -1,6 +1,7 @@
 export interface UserDecision {
   newsId: string;
   action: 'BUY' | 'SELL' | 'STAY';
+  tradePct?: number;
   hesitationMs: number;
   currentPrice: number;
   pnlPercent: number;
