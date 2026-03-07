@@ -44,7 +44,7 @@ ENV HOSTNAME="0.0.0.0"
 
 # 魔搭 API 默认配置（运行时 ACCESS_TOKEN 由创空间自动注入）
 ENV LLM_API_URL="https://api-inference.modelscope.cn/v1"
-ENV LLM_MODEL="Qwen/Qwen2.5-72B-Instruct"
+ENV LLM_MODEL="Qwen/Qwen3.5-27B"
 
 # 启动应用
 CMD ["node", "server.js"]

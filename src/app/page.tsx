@@ -232,7 +232,11 @@ export default function Page() {
         {/* Left Column: Chart & Controls */}
         <div className="lg:col-span-8 flex flex-col gap-3 lg:gap-4">
           <div className="relative group">
-            <MarketChart data={candles} id="onboarding-market-chart" />
+            <MarketChart
+              data={candles}
+              id="onboarding-market-chart"
+              marketMomentum={Math.max(-100, Math.min(100, marketMomentum * 1000))}
+            />
 
             {/* 🤖 Robo Advisor Alert - Overlay Position */}
             {advisorMessage && advisorVisible && (
