@@ -24,6 +24,51 @@ interface ProcessedDecision extends UserDecision {
   relatedNewsContent?: string;
 }
 
+type OpenAIModelListResponse =
+  | { data: Array<{ id: string }> }
+  | { models: Array<{ id: string }> }
+  | { data: Array<{ model: string }> };
+
+let cachedModelIds: { value: Set<string>; expiresAt: number } | null = null;
+
+async function getAvailableModelIds(apiUrl: string, apiKey: string): Promise<Set<string> | null> {
+  const now = Date.now();
+  if (cachedModelIds && cachedModelIds.expiresAt > now) return cachedModelIds.value;
+
+  try {
+    const response = await fetch(`${apiUrl}/models`, {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${apiKey}`
+      },
+      signal: AbortSignal.timeout(8000)
+    });
+
+    if (!response.ok) return null;
+
+    const json = await response.json() as OpenAIModelListResponse;
+
+    let ids: string[] = [];
+    if ("data" in json && Array.isArray(json.data)) {
+      ids = json.data
+        .map((x: any) => typeof x?.id === "string" ? x.id : (typeof x?.model === "string" ? x.model : ""))
+        .filter((x: string) => x.length > 0);
+    } else if ("models" in json && Array.isArray((json as any).models)) {
+      ids = (json as any).models
+        .map((x: any) => typeof x?.id === "string" ? x.id : "")
+        .filter((x: string) => x.length > 0);
+    }
+
+    if (ids.length === 0) return null;
+
+    const set = new Set(ids);
+    cachedModelIds = { value: set, expiresAt: now + 60_000 };
+    return set;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * 通用 ModelScope API 调用函数 (带自动重试和模型回退)
  */
@@ -39,17 +84,27 @@ async function callModelScopeAPI(
     "Qwen/Qwen2.5-72B-Instruct",
     "Qwen/Qwen2.5-32B-Instruct",
     "Qwen/Qwen2.5-14B-Instruct",
-    "Qwen/Qwen2.5-7B-Instruct",
-    "qwen-plus", // 通义千问-Plus
-    "qwen-turbo" // 通义千问-Turbo
+    "Qwen/Qwen2.5-7B-Instruct"
   ].filter((m): m is string => !!m && m.trim().length > 0);
   
   // 去重
   const uniqueModels = Array.from(new Set(candidateModels));
+
+  const availableModelIds = await getAvailableModelIds(apiUrl, apiKey);
+  const modelsToTry = availableModelIds && availableModelIds.size > 0
+    ? uniqueModels.filter(m => availableModelIds.has(m))
+    : uniqueModels;
+
+  if (modelsToTry.length === 0) {
+    const suffix = availableModelIds && availableModelIds.size > 0
+      ? `可用模型示例: ${Array.from(availableModelIds).slice(0, 8).join(", ")}`
+      : "无法获取可用模型列表";
+    throw new Error(`当前环境未找到可用的模型 ID，请在环境变量 LLM_MODEL 中填写魔搭提供的有效 model id。${suffix}`);
+  }
   
   let lastError: Error | null = null;
 
-  for (const model of uniqueModels) {
+  for (const model of modelsToTry) {
     try {
       console.log(`>>> [DEBUG] 尝试调用模型: ${model}...`);
       const response = await fetch(`${apiUrl}/chat/completions`, {
