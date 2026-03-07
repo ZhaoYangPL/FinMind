@@ -1,5 +1,5 @@
 import React from 'react';
-import TopDashboard from './TopDashboard';
+import TopDashboard from '../components/TopDashboard';
 
 interface GameHeaderProps {
   totalPL: number | null;
