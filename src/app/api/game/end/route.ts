@@ -24,7 +24,7 @@ interface ProcessedDecision extends UserDecision {
   relatedNewsContent?: string;
 }
 
-const MODEL_ID = "Qwen/Qwen3.5-27B";
+const MODEL_ID = "Qwen/Qwen3-1.7B";
 const DEFAULT_API_URL = "https://api-inference.modelscope.cn/v1";
 const DEFAULT_TIMEOUT_MS = 60000;
 const DEFAULT_RETRIES = 2;
