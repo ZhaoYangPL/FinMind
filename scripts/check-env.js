@@ -6,10 +6,7 @@ console.log('🔍 Starting environment check...');
 // 1. Check Environment Variables
 const hasKey = !!(process.env.APIKey || process.env.FinMindKey || process.env.MODELSCOPE_API_TOKEN || process.env.LLM_KEY || process.env.ACCESS_TOKEN);
 if (!hasKey) {
-  console.error('❌ Error: Missing environment variable APIKey (recommended) or other supported key variables');
-  // In a real CI/CD pipeline, you might want to fail the build. 
-  // For now, we will exit with 1 to stop the build if required.
-  process.exit(1);
+  console.warn('⚠️ No API key found at build stage, will rely on runtime environment variable injection.');
 } else {
   console.log('✅ Environment variable check passed (API Key found).');
 }
