@@ -25,6 +25,100 @@ interface ProcessedDecision extends UserDecision {
 }
 
 const MODEL_ID = "Qwen/Qwen3.5-27B";
+const DEFAULT_API_URL = "https://api-inference.modelscope.cn/v1";
+const DEFAULT_TIMEOUT_MS = 60000;
+const DEFAULT_RETRIES = 2;
+const DEFAULT_RETRY_DELAY_MS = 800;
+
+function resolveTimeoutMs(): number {
+  const raw = process.env.LLM_TIMEOUT_MS?.trim();
+  const parsed = raw ? Number(raw) : NaN;
+  if (!Number.isFinite(parsed) || parsed <= 0) return DEFAULT_TIMEOUT_MS;
+  return Math.max(parsed, 5000);
+}
+
+function resolveRetries(): number {
+  const raw = process.env.LLM_RETRIES?.trim();
+  const parsed = raw ? Number(raw) : NaN;
+  if (!Number.isFinite(parsed)) return DEFAULT_RETRIES;
+  return Math.max(0, Math.min(5, Math.floor(parsed)));
+}
+
+function resolveRetryDelayMs(): number {
+  const raw = process.env.LLM_RETRY_DELAY_MS?.trim();
+  const parsed = raw ? Number(raw) : NaN;
+  if (!Number.isFinite(parsed) || parsed <= 0) return DEFAULT_RETRY_DELAY_MS;
+  return Math.max(parsed, 200);
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function isRetryableStatus(status: number): boolean {
+  return status === 429 || (status >= 500 && status <= 599);
+}
+
+function isRetryableError(error: unknown): boolean {
+  if (!error) return false;
+  if (error instanceof Error) {
+    const message = error.message.toLowerCase();
+    return message.includes("timeout") || message.includes("aborted") || message.includes("network");
+  }
+  return false;
+}
+
+async function fetchWithRetry(url: string, options: RequestInit): Promise<Response> {
+  const timeoutMs = resolveTimeoutMs();
+  const retries = resolveRetries();
+  const baseDelay = resolveRetryDelayMs();
+  let lastError: unknown;
+
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const response = await fetch(url, { ...options, signal: controller.signal });
+
+      if (!response.ok && isRetryableStatus(response.status) && attempt < retries) {
+        console.warn(`>>> [WARN] LLM API 返回 ${response.status}，${attempt + 1}/${retries + 1} 次尝试后重试。`);
+        await sleep(baseDelay * (attempt + 1));
+        continue;
+      }
+
+      return response;
+    } catch (error) {
+      lastError = error;
+      if (attempt >= retries || !isRetryableError(error)) {
+        throw error;
+      }
+      console.warn(`>>> [WARN] LLM API 请求异常，${attempt + 1}/${retries + 1} 次尝试后重试。`);
+      await sleep(baseDelay * (attempt + 1));
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+
+  throw lastError;
+}
+
+function resolveApiUrl(): string {
+  const raw = process.env.LLM_API_URL?.trim();
+  if (!raw) return DEFAULT_API_URL;
+
+  const sanitized = raw
+    .replace(/^[`'"\s]+|[`'"\s]+$/g, "")
+    .replace(/[，,;；。]+$/g, "")
+    .replace(/\/+$/g, "");
+
+  try {
+    const parsed = new URL(sanitized);
+    return `${parsed.origin}${parsed.pathname}`.replace(/\/+$/g, "");
+  } catch {
+    return DEFAULT_API_URL;
+  }
+}
 
 /**
  * 生成本次游戏涉及的金融知识列表 - 专有名词科普版
@@ -48,7 +142,7 @@ async function getFinancialKnowledge(
       ? distinctNews.join("；")
       : "主要基于技术面波动交易，未触发重大新闻事件";
 
-    const apiUrl = process.env.LLM_API_URL?.replace(/\/+$/, '') || "https://api-inference.modelscope.cn/v1";
+    const apiUrl = resolveApiUrl();
     const apiModel = MODEL_ID;
     const apiKey = process.env.FinMindKey?.trim() 
       || process.env.APIKey?.trim()
@@ -82,7 +176,7 @@ async function getFinancialKnowledge(
 - 禁止返回"止损"、"分散投资"等过于基础的建议
     `;
     
-    const response = await fetch(`${apiUrl}/chat/completions`, {
+    const response = await fetchWithRetry(`${apiUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -95,8 +189,7 @@ async function getFinancialKnowledge(
           { role: "user", content: prompt }
         ],
         stream: false
-      }),
-      signal: AbortSignal.timeout(20000)
+      })
     });
     
     if (!response.ok) {
@@ -208,7 +301,7 @@ async function getAIEvaluation(
   `;
 
   try {
-    const apiUrl = process.env.LLM_API_URL?.replace(/\/+$/, '') || "https://api-inference.modelscope.cn/v1";
+    const apiUrl = resolveApiUrl();
     const apiModel = MODEL_ID;
     const apiKey = process.env.FinMindKey?.trim() 
       || process.env.APIKey?.trim()
@@ -222,7 +315,7 @@ async function getAIEvaluation(
       throw new Error("未找到 API Token，请在创空间设置中配置 MODELSCOPE_API_TOKEN 环境变量");
     }
     
-    const response = await fetch(`${apiUrl}/chat/completions`, {
+    const response = await fetchWithRetry(`${apiUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -235,8 +328,7 @@ async function getAIEvaluation(
           { role: "user", content: prompt }
         ],
         stream: false
-      }),
-      signal: AbortSignal.timeout(15000) 
+      })
     });
 
     if (!response.ok) {
@@ -324,11 +416,18 @@ export async function POST(request: Request): Promise<NextResponse> {
       decisiveness: avgHesitation < 5000 ? "果断" : "犹豫"
     };
 
-    // 5. 并行获取 AI 点评和金融知识
-    const [aiReportText, knowledgeList] = await Promise.all([
-      getAIEvaluation(profile, features, scores, worstTrade),
-      getFinancialKnowledge(profile, scores, processedDecisions)
-    ]);
+    let aiReportText: string;
+    let knowledgeList: string[];
+
+    if (processedDecisions.length === 0) {
+      aiReportText = "本局未记录到有效交易决策，报告基于默认行为画像生成。建议先进行至少一次买入或卖出操作，再结束游戏以获得更精准的复盘。";
+      knowledgeList = getDefaultKnowledge(profile.primaryBias);
+    } else {
+      [aiReportText, knowledgeList] = await Promise.all([
+        getAIEvaluation(profile, features, scores, worstTrade),
+        getFinancialKnowledge(profile, scores, processedDecisions)
+      ]);
+    }
 
     const responseData = {
       features,
