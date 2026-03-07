@@ -4,7 +4,7 @@ import newsLibrary from '../level_config.json';
 
 const START_TIMESTAMP = 1175472000; 
 const DAY_SECONDS = 86400;
-const BASE_TICK_MS = 1500;
+const BASE_TICK_MS = 2000;
 const BASE_NEWS_MIN_SEC = 7;
 const BASE_NEWS_MAX_SEC = 9;
 

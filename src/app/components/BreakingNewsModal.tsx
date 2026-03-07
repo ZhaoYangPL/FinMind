@@ -44,7 +44,7 @@ export default function BreakingNewsModal({ isOpen, eventData, onDecision }: Mod
         className="max-w-xl w-full border-2 border-red-600 bg-[#0d0d0d] shadow-[0_0_50px_rgba(220,38,38,0.3)]"
       >
         <div className="bg-red-600 px-4 py-1 text-white font-black italic text-sm">
-          🚨 BREAKING NEWS // 突发头条
+          🚨 突发新闻 // 重大市场信号
         </div>
 
         <div className="p-8">

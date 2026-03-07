@@ -39,7 +39,7 @@ export default function GameHeader({
           className="px-3 py-1 text-xs font-bold border border-gray-600 hover:bg-gray-800 transition-all text-gray-300 rounded-sm"
           title="重新查看新手指南"
         >
-          ?
+          帮助
         </button>
         <div className="flex items-center gap-1 border border-gray-700 rounded-sm bg-black/40 px-1 py-0.5">
           <span className="px-1 text-[10px] text-gray-400">{speedMultiplier}x</span>
@@ -58,13 +58,13 @@ export default function GameHeader({
           onClick={onPauseToggle}
           className={`px-4 py-1 text-xs font-bold border ${isPaused ? 'bg-blue-600 border-blue-400' : 'border-gray-600 hover:bg-gray-800'} transition-all text-white`}
         >
-          {isPaused ? '▶ RESUME' : '⏸ PAUSE'}
+          {isPaused ? '▶ 继续' : '⏸ 暂停'}
         </button>
         <button 
           onClick={onTerminate}
           className="px-4 py-1 text-xs font-bold bg-red-600 border border-red-400 hover:bg-red-700 transition-all text-white relative"
         >
-          ⏹ TERMINATE & REPORT
+          ⏹ 结束并查看报告
           {remainingTime > 0 && (
             <span className="ml-2 text-yellow-300">({Math.floor(remainingTime / 60)}:{String(remainingTime % 60).padStart(2, '0')})</span>
           )}

@@ -22,6 +22,7 @@ export default function TopDashboard({
 					<span className="mr-8">持仓成本：<span className="text-gray-100">{entryPrice ? `¥${entryPrice.toFixed(2)}` : '—'}</span></span>
 					<span className="mr-8">当前价：<span className="text-gray-100">¥{currentPrice.toFixed(2)}</span></span>
 					<span className="mr-8">现金：<span className="text-gray-100">¥{cash.toFixed(2)}</span></span>
+					<span className="mr-8">标的：<span className="text-yellow-400 font-bold">沪深300指数</span></span>
 				</div>
 			</div>
 		</header>

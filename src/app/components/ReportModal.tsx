@@ -87,7 +87,7 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
               fontSize: '12px'
             }}
           >
-            X CLOSE
+            ✕ 关闭
           </button>
           
           <h1 style={{ 
@@ -97,7 +97,7 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
             fontStyle: 'italic',
             marginRight: '100px'
           }}>
-            {profile.label} (画像报告)
+            {profile.label} · 投资心理画像
           </h1>
           <p style={{ color: '#888', fontSize: '14px', marginTop: '8px', maxWidth: '600px' }}>
             <span style={{ color: '#3b82f6', fontWeight: 'bold' }}>性格分析：</span>
@@ -109,7 +109,7 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
             onClick={() => setShowRawData(!showRawData)}
             style={{ color: '#3b82f6', fontSize: '10px', textDecoration: 'underline', marginTop: '8px', cursor: 'pointer', background: 'none', border: 'none' }}
           >
-            {showRawData ? '返回灵魂画像' : '科学验证：查看原始决策明细'}
+            {showRawData ? '← 返回画像' : '查看原始交易记录 →'}
           </button>
         </div>
 
@@ -128,7 +128,7 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
               </div>
               {/* 维度解释 */}
               <div>
-                <h3 style={{ fontSize: '10px', color: '#666', marginBottom: '12px', letterSpacing: '2px' }}>DIMENSION DEFINITIONS // 维度定义</h3>
+                <h3 style={{ fontSize: '10px', color: '#666', marginBottom: '12px', letterSpacing: '2px' }}>维度定义</h3>
                 <MetricInfo label="逻辑一致性" desc="衡量你的买卖行为是否与新闻逻辑影响数学对齐。" />
                 <MetricInfo label="抗噪能力" desc="衡量你在面对无关杂音时的不动如山程度。" />
                 <MetricInfo label="决策效率" desc="通过平均反应时间评估你处理突发信息时的吞吐量。" />
@@ -149,7 +149,7 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
               <div style={{ width: '8px', height: '8px', backgroundColor: '#3b82f6', borderRadius: '50%' }} />
-              <span style={{ color: '#3b82f6', fontSize: '10px', fontWeight: 'bold', letterSpacing: '2px' }}>AI MENTOR ANALYSIS // AI深度复盘</span>
+              <span style={{ color: '#3b82f6', fontSize: '10px', fontWeight: 'bold', letterSpacing: '2px' }}>AI导师复盘分析</span>
             </div>
             <p style={{ color: '#ddd', fontStyle: 'italic', lineHeight: 1.8 }}>
               你的资产在风暴中变动了 <span style={{ color: '#60a5fa', fontWeight: 'bold' }}>{scores.returnRate}%</span>。
@@ -178,7 +178,7 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <div style={{ width: '8px', height: '8px', backgroundColor: '#22c55e', borderRadius: '50%' }} />
                   <span style={{ color: '#22c55e', fontSize: '10px', fontWeight: 'bold', letterSpacing: '2px' }}>
-                    FINANCIAL KNOWLEDGE // 本局涉及知识点 ({knowledgeList.length})
+                    本局知识点 ({knowledgeList.length})
                   </span>
                 </div>
                 <span style={{ color: '#22c55e', transform: knowledgeOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }}>▼</span>
@@ -189,8 +189,8 @@ export default function ReportModal({ data, onClose }: ReportModalProps) {
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid rgba(34,197,94,0.3)' }}>
-                        <th style={{ padding: '8px', textAlign: 'left', color: 'rgba(34,197,94,0.7)', width: '40px' }}>#</th>
-                        <th style={{ padding: '8px', textAlign: 'left', color: 'rgba(34,197,94,0.7)' }}>知识点内容</th>
+                        <th style={{ padding: '8px', textAlign: 'left', color: 'rgba(34,197,94,0.7)', width: '40px' }}>序号</th>
+                        <th style={{ padding: '8px', textAlign: 'left', color: 'rgba(34,197,94,0.7)' }}>内容</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -261,17 +261,19 @@ function RawDataTable({ decisions }: { decisions: UserDecision[] }) {
       <table style={{ width: '100%', fontSize: '11px', borderCollapse: 'collapse' }}>
         <thead>
           <tr style={{ borderBottom: '1px solid #333' }}>
-            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>事件ID</th>
+            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>事件</th>
             <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>操作</th>
-            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>反应时</th>
-            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>盈亏比</th>
+            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>反应时间</th>
+            <th style={{ padding: '8px', textAlign: 'left', color: '#666' }}>盈亏</th>
           </tr>
         </thead>
         <tbody>
           {decisions.map((d, i) => (
             <tr key={i} style={{ borderBottom: '1px solid #222' }}>
               <td style={{ padding: '8px', color: '#3b82f6', fontFamily: 'monospace' }}>{d.newsId}</td>
-              <td style={{ padding: '8px', fontWeight: 'bold', color: d.action === 'BUY' ? '#22c55e' : d.action === 'SELL' ? '#ef4444' : '#666' }}>{d.action}</td>
+              <td style={{ padding: '8px', fontWeight: 'bold', color: d.action === 'BUY' ? '#22c55e' : d.action === 'SELL' ? '#ef4444' : '#666' }}>
+                {d.action === 'BUY' ? '买入' : d.action === 'SELL' ? '卖出' : '观望'}
+              </td>
               <td style={{ padding: '8px', color: '#888' }}>{d.hesitationMs}ms</td>
               <td style={{ padding: '8px', color: d.pnlPercent >= 0 ? '#22c55e' : '#ef4444' }}>{d.pnlPercent}%</td>
             </tr>
