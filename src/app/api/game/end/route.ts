@@ -80,7 +80,8 @@ async function callModelScopeAPI(
 ): Promise<string> {
   // 定义尝试的模型列表：优先使用配置的模型，然后降级尝试
   const candidateModels = [
-    process.env.LLM_MODEL,
+    process.env.LLM_MODEL || "Qwen/Qwen3.5-27B",
+    "Qwen/Qwen3.5-27B",
     "Qwen/Qwen2.5-72B-Instruct",
     "Qwen/Qwen2.5-32B-Instruct",
     "Qwen/Qwen2.5-14B-Instruct",
