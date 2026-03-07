@@ -51,12 +51,12 @@ async function getAvailableModelIds(apiUrl: string, apiKey: string): Promise<Set
     let ids: string[] = [];
     if ("data" in json && Array.isArray(json.data)) {
       ids = json.data
-        .map((x: any) => typeof x?.id === "string" ? x.id : (typeof x?.model === "string" ? x.model : ""))
-        .filter((x: string) => x.length > 0);
-    } else if ("models" in json && Array.isArray((json as any).models)) {
-      ids = (json as any).models
-        .map((x: any) => typeof x?.id === "string" ? x.id : "")
-        .filter((x: string) => x.length > 0);
+        .map(x => ("id" in x ? x.id : ("model" in x ? x.model : "")))
+        .filter(x => x.length > 0);
+    } else if ("models" in json && Array.isArray(json.models)) {
+      ids = json.models
+        .map(x => x.id)
+        .filter(x => x.length > 0);
     }
 
     if (ids.length === 0) return null;
