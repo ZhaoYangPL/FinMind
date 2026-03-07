@@ -24,14 +24,7 @@ interface ProcessedDecision extends UserDecision {
   relatedNewsContent?: string;
 }
 
-const DEFAULT_MODEL_ID = "Qwen/Qwen3.5-27B";
-
-function resolveModelId(): string {
-  const configured = process.env.LLM_MODEL?.trim();
-  if (!configured) return DEFAULT_MODEL_ID;
-  if (configured === "qwen-turbo" || configured === "qwen-plus") return DEFAULT_MODEL_ID;
-  return configured;
-}
+const MODEL_ID = "Qwen/Qwen3.5-27B";
 
 /**
  * 生成本次游戏涉及的金融知识列表 - 专有名词科普版
@@ -56,7 +49,7 @@ async function getFinancialKnowledge(
       : "主要基于技术面波动交易，未触发重大新闻事件";
 
     const apiUrl = process.env.LLM_API_URL?.replace(/\/+$/, '') || "https://api-inference.modelscope.cn/v1";
-    const apiModel = resolveModelId();
+    const apiModel = MODEL_ID;
     const apiKey = process.env.FinMindKey?.trim() 
       || process.env.APIKey?.trim()
       || process.env.MODELSCOPE_API_TOKEN?.trim() 
@@ -216,7 +209,7 @@ async function getAIEvaluation(
 
   try {
     const apiUrl = process.env.LLM_API_URL?.replace(/\/+$/, '') || "https://api-inference.modelscope.cn/v1";
-    const apiModel = resolveModelId();
+    const apiModel = MODEL_ID;
     const apiKey = process.env.FinMindKey?.trim() 
       || process.env.APIKey?.trim()
       || process.env.MODELSCOPE_API_TOKEN?.trim() 
