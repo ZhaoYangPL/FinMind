@@ -4,17 +4,25 @@ import newsLibrary from '../level_config.json';
 
 const START_TIMESTAMP = 1175472000; 
 const DAY_SECONDS = 86400;
+const BASE_TICK_MS = 1500;
+const BASE_NEWS_MIN_SEC = 7;
+const BASE_NEWS_MAX_SEC = 9;
 
 export type Candle = { time: number; open: number; high: number; low: number; close: number; };
 
-export default function useGameEngine() {
+function getNextNewsDelayMs() {
+  const delaySec = Math.floor(Math.random() * (BASE_NEWS_MAX_SEC - BASE_NEWS_MIN_SEC + 1)) + BASE_NEWS_MIN_SEC;
+  return delaySec * 1000;
+}
+
+export default function useGameEngine(speedMultiplier = 1) {
   const [mounted, setMounted] = useState(false);
   const [gameTime, setGameTime] = useState(10);
   // 💡 默认为暂停状态，等待 Onboarding 检查完成后再启动
   const [isPaused, setIsPaused] = useState(true);
   const [candles, setCandles] = useState<Candle[]>([]);
   
-  const [nextNewsIn, setNextNewsIn] = useState(8); 
+  const [nextNewsInMs, setNextNewsInMs] = useState(getNextNewsDelayMs()); 
   const [marketMomentum, setMarketMomentum] = useState(0);
   const [visibleNews, setVisibleNews] = useState<NewsDetail[]>([]);
   const [activeModalEvent, setActiveModalEvent] = useState<GameEvent | null>(null);
@@ -47,14 +55,15 @@ export default function useGameEngine() {
   useEffect(() => {
     if (!mounted || isPaused) return;
 
+    const intervalMs = BASE_TICK_MS / Math.max(0.5, speedMultiplier);
     const ticker = setInterval(() => {
-      setGameTime(prev => prev + 1);
+      setGameTime(prev => prev + (intervalMs / 1000));
 
-      setNextNewsIn(prevCount => {
-        if (prevCount <= 1) {
+      setNextNewsInMs(prevMs => {
+        if (prevMs <= intervalMs) {
           // 安全访问 newsLibrary
           const library = (newsLibrary as NewsDetail[] | undefined) || [];
-          if (library.length === 0) return 10;
+          if (library.length === 0) return getNextNewsDelayMs();
 
           const selectedNews = library[Math.floor(Math.random() * library.length)];
           
@@ -81,9 +90,9 @@ export default function useGameEngine() {
 
           setVisibleNews(v => [newsWithUniqueKey, ...v.slice(0, 19)]);
           
-          return Math.floor(Math.random() * 5) + 10; 
+          return getNextNewsDelayMs();
         }
-        return prevCount - 1;
+        return prevMs - intervalMs;
       });
 
       setCandles(prev => {
@@ -104,10 +113,10 @@ export default function useGameEngine() {
           close: nextClose
         }];
       });
-    }, 2000);
+  }, intervalMs);
 
     return () => clearInterval(ticker);
-  }, [mounted, isPaused, marketMomentum, nextNewsIn, gameTime]);
+  }, [mounted, isPaused, marketMomentum, nextNewsInMs, gameTime, speedMultiplier]);
 
   const lastPrice = useMemo(() => candles[candles.length - 1]?.close ?? 100, [candles]);
 

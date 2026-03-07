@@ -21,6 +21,7 @@ import useOnboarding from "./hooks/useOnboarding";
 import useRoboAdvisor from "./hooks/useRoboAdvisor";
 
 export default function Page() {
+  const [speedMultiplier, setSpeedMultiplier] = useState(1);
   const {
     mounted,
     gameTime,
@@ -33,7 +34,7 @@ export default function Page() {
     lastPrice,
     modalStartTime,
     marketMomentum
-  } = useGameEngine();
+  } = useGameEngine(speedMultiplier);
 
   const { startOnboarding } = useOnboarding(mounted, setIsPaused); // 💡 Pass setIsPaused
 
@@ -66,6 +67,8 @@ export default function Page() {
 
   const MIN_PLAY_TIME = 180;
   const remainingTime = Math.max(0, MIN_PLAY_TIME - gameTime);
+  const displayGameSeconds = Math.max(0, Math.floor(gameTime));
+  const displayRemainingSeconds = Math.max(0, Math.floor(remainingTime));
 
   const handleTerminateClick = () => {
     if (gameTime < MIN_PLAY_TIME) {
@@ -186,9 +189,9 @@ export default function Page() {
               为了生成更准确的分析报告，建议游戏时间至少达到 <span className="text-yellow-400 font-bold">3分钟</span>。
             </p>
             <p className="text-gray-400 text-sm mb-6">
-              当前已游玩：<span className="text-white font-mono">{Math.floor(gameTime / 60)}分{gameTime % 60}秒</span>
+              当前已游玩：<span className="text-white font-mono">{Math.floor(displayGameSeconds / 60)}分{displayGameSeconds % 60}秒</span>
               <br />
-              建议再玩：<span className="text-yellow-400 font-mono">{Math.floor(remainingTime / 60)}分{remainingTime % 60}秒</span>
+              建议再玩：<span className="text-yellow-400 font-mono">{Math.floor(displayRemainingSeconds / 60)}分{displayRemainingSeconds % 60}秒</span>
             </p>
             <div className="flex gap-3">
               <button 
@@ -222,8 +225,9 @@ export default function Page() {
         isPaused={isPaused}
         onPauseToggle={() => setIsPaused(!isPaused)}
         onTerminate={handleTerminateClick}
-        gameTime={gameTime}
-        remainingTime={remainingTime}
+        remainingTime={displayRemainingSeconds}
+        speedMultiplier={speedMultiplier}
+        onSpeedChange={setSpeedMultiplier}
         dashboardId="onboarding-top-dashboard"
         onShowGuide={startOnboarding} // 💡 Pass function
       />
