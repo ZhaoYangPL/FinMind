@@ -188,7 +188,8 @@ async function getFinancialKnowledge(
           { role: "system", content: "你是金融学教授，擅长用严谨但通俗的语言解释专业金融术语。只返回JSON数组格式。" },
           { role: "user", content: prompt }
         ],
-        stream: false
+        stream: false,
+        enable_thinking: false
       })
     });
     
@@ -327,7 +328,8 @@ async function getAIEvaluation(
           { role: "system", content: "你是一位严谨、专业的行为金融学教授，致力于通过客观理性的分析帮助玩家提升认知。你的风格富有教育性和知识性，兼具适度的娱乐性，但绝不使用过度的比喻或讽刺。当玩家表现不佳时，你会给予温暖的鼓励。" },
           { role: "user", content: prompt }
         ],
-        stream: false
+        stream: false,
+        enable_thinking: false
       })
     });
 
