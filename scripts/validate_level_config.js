@@ -16,7 +16,7 @@ try {
   try {
     config = JSON.parse(rawData);
   } catch (e) {
-    console.error('Error: Invalid JSON format');
+    console.error('Error: Invalid JSON format', e);
     process.exit(1);
   }
 

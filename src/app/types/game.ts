@@ -1,13 +1,13 @@
 export interface UserDecision {
   newsId: string;
   action: 'BUY' | 'SELL' | 'STAY';
-  tradePct?: number;
   hesitationMs: number;
   currentPrice: number;
   pnlPercent: number;
   newsImpact: number;
   eventType: string;
   timestamp: number;
+  percentage?: number;  // 交易百分比 (0.25 | 0.5 | 1.0)
   // Optional fields for processed decisions
   ticker?: string;
   pnl?: number;
@@ -57,4 +57,26 @@ export interface GameSubmitPayload {
   initialCash: number;
   finalCash: number;
   decisions: UserDecision[];
+}
+
+// 🏆 排行榜相关类型
+export interface LeaderboardEntry {
+  id: string;
+  nickname: string;
+  returnRate: number;  // 收益率（如 12.5 表示 +12.5%，-5.2 表示 -5.2%）
+  gameTime: number;    // 游戏时长（秒）
+  createdAt: string;   // 创建时间
+}
+
+export interface LeaderboardUploadPayload {
+  nickname: string;
+  returnRate: number;
+  gameTime: number;
+}
+
+export interface LeaderboardResponse {
+  success: boolean;
+  data?: LeaderboardEntry[];
+  error?: string;
+  rank?: number;  // 上传后返回的排名
 }

@@ -64,6 +64,7 @@ export default function useRoboAdvisor({
   marketMomentum,
   lastDecision
 }: RoboAdvisorProps) {
+  void entryPrice;
   const [advisorMessage, setAdvisorMessage] = useState<string>('');
   const [advisorMood, setAdvisorMood] = useState<'neutral' | 'warning' | 'panic'>('neutral');
   

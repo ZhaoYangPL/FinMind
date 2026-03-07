@@ -19,6 +19,13 @@ export default function useOnboarding(mounted: boolean, setIsPaused?: (paused: b
         { 
           element: '#root', 
           popover: { 
+            title: '📚 新手交易指南', 
+            description: '<strong>你的战场：沪深300指数</strong><br/><br/>什么是"沪深300指数"？<br/>简单来说，它就是这个国家经济健康状况的"终极温度计"。<br/><br/>🌟 <strong>全明星阵容：</strong>市场专家从全国挑选了规模最大、最赚钱、最具代表性的 300 家顶级公司（比如顶级的银行、最大的电器制造商、最牛的科技巨头），把它们打包成了一个"超级果篮"。<br/><br/>📊 <strong>宏观晴雨表：</strong>当国家经济向好、政策扶持时，这 300 家巨头会集体赚钱，指数就会上涨；当金融危机爆发、大面积失业或巨头破产时，它们会集体遭殃，指数就会暴跌。<br/><br/>🎯 <strong>你的目标：</strong>你不需要买卖具体的某一个苹果或香蕉（单只股票），你只需要根据每天看到的新闻，判断这个"超级果篮"整体的价格是会涨还是会跌。' 
+          } 
+        },
+        { 
+          element: '#root', 
+          popover: { 
             title: '🧠 欢迎来到 FinMind', 
             description: '这是一场关于人性与贪婪的心理博弈。你将在接下来的几分钟内，穿越回金融危机的风暴眼。<br/><br/><strong>目标：</strong>不仅要活下去，还要战胜你的本能。' 
           } 

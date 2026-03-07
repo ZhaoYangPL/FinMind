@@ -3,6 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import StockDanmaku from "./StockDanmaku";
+import type { TradeMarker } from "./Chart";
 
 export interface CandleData {
   time: number;
@@ -12,7 +13,7 @@ export interface CandleData {
   close: number;
 }
 
-type ChartProps = { data: CandleData[] };
+type ChartProps = { data: CandleData[]; markers?: TradeMarker[] };
 
 const Chart = dynamic<ChartProps>(() => import("@/app/components/Chart"), {
   ssr: false,
@@ -23,9 +24,10 @@ interface MarketChartProps {
   data: CandleData[];
   id?: string;
   marketMomentum?: number;
+  markers?: TradeMarker[];
 }
 
-export default function MarketChart({ data, id, marketMomentum }: MarketChartProps) {
+export default function MarketChart({ data, id, marketMomentum, markers }: MarketChartProps) {
   return (
     <div
       id={id}
@@ -35,7 +37,7 @@ export default function MarketChart({ data, id, marketMomentum }: MarketChartPro
         <span className="text-xs font-bold text-gray-400 uppercase">模拟引擎 // 实时行情</span>
       </div>
       <div className="h-[calc(100%-40px)] relative">
-        <Chart data={data} />
+  <Chart data={data} markers={markers} />
         {typeof marketMomentum === "number" && <StockDanmaku marketMomentum={marketMomentum} />}
       </div>
     </div>

@@ -140,7 +140,15 @@ interface CandleItem {
     close: number 
 }
 
-export default function Chart({ data }: { data: CandleItem[] }) {
+export interface TradeMarker {
+    time: number;
+    position: 'aboveBar' | 'belowBar';
+    action: 'BUY' | 'SELL';
+    percentage: number;
+    price: number;
+}
+
+export default function Chart({ data, markers = [] }: { data: CandleItem[]; markers?: TradeMarker[] }) {
     const chartContainerRef = useRef<HTMLDivElement | null>(null);
     const chartInstanceRef = useRef<IChartApi | null>(null);
     const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
@@ -218,6 +226,34 @@ export default function Chart({ data }: { data: CandleItem[] }) {
             seriesRef.current.setData(data.map(normalize));
         }
     }, [data]);
+
+    useEffect(() => {
+        if (!seriesRef.current) return;
+        const seriesWithMarkers = seriesRef.current as unknown as {
+            setMarkers?: (items: Array<{ time: UTCTimestamp; position: 'aboveBar' | 'belowBar'; color: string; shape: 'arrowUp' | 'arrowDown'; text: string }>) => void;
+        };
+
+        if (!seriesWithMarkers.setMarkers) return;
+
+        if (!markers || markers.length === 0) {
+            seriesWithMarkers.setMarkers([]);
+            return;
+        }
+
+        seriesWithMarkers.setMarkers(
+            markers.map((marker) => {
+                const isBuy = marker.action === 'BUY';
+                const label = isBuy ? '买入' : '卖出';
+                return {
+                    time: marker.time as UTCTimestamp,
+                    position: marker.position,
+                    color: isBuy ? '#ff3366' : '#00ff88',
+                    shape: isBuy ? 'arrowUp' : 'arrowDown',
+                    text: `${label} ${Math.round(marker.percentage * 100)}%`
+                };
+            })
+        );
+    }, [markers]);
 
     return <div ref={chartContainerRef} className="w-full h-full min-h-[500px]" />;
 }
