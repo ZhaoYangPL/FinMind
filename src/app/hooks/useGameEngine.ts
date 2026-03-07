@@ -14,7 +14,7 @@ export default function useGameEngine() {
   const [isPaused, setIsPaused] = useState(true);
   const [candles, setCandles] = useState<Candle[]>([]);
   
-  const [nextNewsIn, setNextNewsIn] = useState(15); 
+  const [nextNewsIn, setNextNewsIn] = useState(8); 
   const [marketMomentum, setMarketMomentum] = useState(0);
   const [visibleNews, setVisibleNews] = useState<NewsDetail[]>([]);
   const [activeModalEvent, setActiveModalEvent] = useState<GameEvent | null>(null);
@@ -81,7 +81,7 @@ export default function useGameEngine() {
 
           setVisibleNews(v => [newsWithUniqueKey, ...v.slice(0, 19)]);
           
-          return Math.floor(Math.random() * 2) + 9; 
+          return Math.floor(Math.random() * 5) + 10; 
         }
         return prevCount - 1;
       });
@@ -104,7 +104,7 @@ export default function useGameEngine() {
           close: nextClose
         }];
       });
-    }, 1000);
+    }, 2000);
 
     return () => clearInterval(ticker);
   }, [mounted, isPaused, marketMomentum, nextNewsIn, gameTime]);
