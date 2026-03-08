@@ -39,7 +39,7 @@ FinMind 因此采用“先体验、后解释”的路径：
 
 ## 5) 可访问入口
 - 创空间链接：[https://www.modelscope.cn/studios/weekendCha/FinMind](https://www.modelscope.cn/studios/weekendCha/FinMind)
-- 二维码：![FinMind 创空间二维码](https://www.modelscope.cn/studios/weekendCha/FinMind/file/view/master/display%2Fpic.png?status=1)
+- 二维码：![FinMind 创空间二维码](https://www.modelscope.cn/studios/weekendCha/FinMind/file/view/master/display%2Fpic.png)
 - 视频展示：
 <video width="600" controls>
   <source src="./displayVideo.mp4" type="video/mp4">
