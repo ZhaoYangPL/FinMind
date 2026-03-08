@@ -252,6 +252,40 @@ function getDefaultKnowledge(bias: string): string[] {
   return baseKnowledge;
 }
 
+function formatAiReport(text: string): string {
+  if (!text) return text;
+  const labels = [
+    "开场白",
+    "决策风格点评",
+    "关键行为剖析",
+    "至暗时刻复盘",
+    "老友建议",
+    "结尾金句"
+  ];
+
+  const pattern = new RegExp(
+    `(${labels.join("|")})[：:]\\s*([\\s\\S]*?)(?=(${labels.join("|")})[：:]|$)`,
+    "g"
+  );
+
+  const parts: Array<{ label: string; content: string }> = [];
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    const label = match[1];
+    const content = (match[2] || "").trim();
+    parts.push({ label, content });
+  }
+
+  if (parts.length === 0) {
+    return text.trim();
+  }
+
+  return parts
+    .map((part) => `${part.label}：${part.content}`)
+    .join("\n\n")
+    .trim();
+}
+
 /**
  * AI 评价生成函数：结构化分点评析 + 老友式语气
  * 解决：分析详细、个性化、分点结构、自然语气、有据判断
@@ -504,6 +538,8 @@ export async function POST(request: Request): Promise<NextResponse> {
         getFinancialKnowledge(profile, scores, processedDecisions)
       ]);
     }
+
+    aiReportText = formatAiReport(aiReportText);
 
     const responseData = {
       features,
