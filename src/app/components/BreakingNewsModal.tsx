@@ -13,6 +13,7 @@ export interface NewsDetail {
   clue?: string;
   event_type: string;
   ai_prompt: string;
+  explanation?: string;
   displayKey?: string; // 可选字段，用于唯一标识新闻项
 }
 
@@ -58,6 +59,16 @@ export default function BreakingNewsModal({ isOpen, eventData, onDecision }: Mod
               “{eventData.news[0].ai_prompt}”
             </p>
           </div>
+
+          <details className="mb-6 text-gray-400 text-sm">
+            <summary className="cursor-pointer hover:text-gray-300 flex items-center gap-2">
+              <span>📚</span>
+              查看名词解释
+            </summary>
+            <p className="mt-2 pl-4 border-l-2 border-gray-600 text-gray-300">
+              {eventData.news[0].explanation || '暂无名词解释'}
+            </p>
+          </details>
 
           <div className="mb-6">
             <div className="flex items-center justify-between text-xs text-gray-400 mb-2">

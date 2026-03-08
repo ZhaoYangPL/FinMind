@@ -6,74 +6,17 @@ import useTradingLogic from "./hooks/useTradingLogic";
 import BreakingNewsModal from "./components/BreakingNewsModal";
 import ReportModal from "./components/ReportModal";
 import LeaderboardConfirmModal from "./components/LeaderboardConfirmModal";
-// LeaderboardModal fallback: small in-file component to avoid missing external module
-const LeaderboardModal: React.FC<{
-  isOpen: boolean;
-  onClose: () => void;
-  currentRank?: number;
-  currentPlayerId?: string;
-}> = ({ isOpen, onClose, currentRank, currentPlayerId }) => {
-  if (!isOpen) return null;
-  return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/50">
-      <div className="bg-[#0d1117] p-6 rounded shadow-lg max-w-md w-full">
-        <h3 className="text-lg font-bold mb-2">排行榜</h3>
-        <div className="text-sm text-gray-300 mb-2">您的排名: {currentRank ?? '-'}</div>
-        <div className="text-sm text-gray-300">玩家 ID: {currentPlayerId || '-'}</div>
-        <div className="mt-4 flex justify-end">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded"
-          >
-            关闭
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
+import LeaderboardModal from "./components/LeaderboardModal";
+import IntelDecisionModal from "./components/IntelDecisionModal";
 import useGameEngine from "./hooks/useGameEngine";
 import GameHeader from "./components/GameHeader";
 import MarketChart from "./components/MarketChart";
 import NewsPanel from "./components/NewsPanel";
-// Simple inline Toast component to avoid missing module.
-// Accepts: message?: string, type?: 'success'|'error'|'info', visible?: boolean
-const Toast: React.FC<{ message?: string; type?: 'success' | 'error' | 'info'; visible?: boolean }> = ({ message, type = 'info', visible }) => {
-  if (!visible || !message) return null;
-  const bgClass = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
-  return (
-    <div className={`fixed bottom-6 right-6 z-50 px-4 py-2 rounded shadow ${bgClass} text-white`}>
-      <div className="text-sm font-medium">{message}</div>
-    </div>
-  );
-};
+import Toast from "./components/Toast";
+import useToast from "./hooks/useToast";
+import { GameReportData, UserDecision, INTEL_MIN_COST } from "./types/game";
+import { TradeMarker } from "./components/Chart";
 
-// Local fallback useToast hook (keeps API compatible with missing ./hooks/useToast)
-const DEFAULT_TOAST_DURATION = 3000;
-function useToast() {
-  const [toast, setToast] = useState<{
-    message?: string;
-    type?: 'success' | 'error' | 'info';
-    visible: boolean;
-    duration?: number;
-  }>({ message: '', type: 'info', visible: false, duration: DEFAULT_TOAST_DURATION });
-
-  useEffect(() => {
-    if (!toast.visible) return;
-    const t = setTimeout(() => setToast(prev => ({ ...prev, visible: false })), toast.duration ?? DEFAULT_TOAST_DURATION);
-    return () => clearTimeout(t);
-  }, [toast.visible, toast.duration]);
-
-  const showToast = (message?: string, type: 'success' | 'error' | 'info' = 'info', duration = DEFAULT_TOAST_DURATION) => {
-    setToast({ message, type, visible: true, duration });
-  };
-
-  return { toast, showToast };
-}
-
-import { GameReportData, UserDecision } from "./types/game";
-import { TradeMarker } from "./components/Chart"; // 💡 导入 TradeMarker 类型
-// 定义游戏提交数据的接口，以修复 GameSubmitPayload 缺失的问题
 interface GameSubmitPayload {
   sessionId: string;
   initialCash: number;
@@ -86,6 +29,7 @@ import AIAssistant from "./components/AIAssistant";
 import useAIAssistant from "./hooks/useAIAssistant";
 
 export default function Page() {
+  const [speedMultiplier, setSpeedMultiplier] = useState(1);
   const {
     mounted,
     gameTime,
@@ -97,12 +41,15 @@ export default function Page() {
     setActiveModalEvent,
     lastPrice,
     modalStartTime,
-    marketMomentum
-  } = useGameEngine();
+    marketMomentum,
+    activeIntel,
+    setActiveIntel,
+    handlePurchaseIntel,
+    remainingIntelCount
+  } = useGameEngine(speedMultiplier);
 
-  const { startOnboarding } = useOnboarding(mounted, setIsPaused); // 💡 Pass setIsPaused
+  const { startOnboarding } = useOnboarding(mounted, setIsPaused);
 
-  // 💡 AI助手状态管理
   const {
     isOpen: isAIAssistantOpen,
     messages: aiMessages,
@@ -112,16 +59,15 @@ export default function Page() {
     toggleChat: toggleAIChat,
     sendMessage: sendAIMessage
   } = useAIAssistant({
-    onOpen: () => setIsPaused(true),  // 打开AI助手时暂停游戏
-    onClose: () => setIsPaused(false) // 关闭AI助手时恢复游戏
+    onOpen: () => setIsPaused(true),
+    onClose: () => setIsPaused(false)
   });
 
   const [showReport, setShowReport] = useState(false);
   const [showTerminateWarning, setShowTerminateWarning] = useState(false);
   const [reportData, setReportData] = useState<GameReportData | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false); // 💡 新增加载状态
-  const [advisorVisible, setAdvisorVisible] = useState(false); // 💡 Advisor visibility state
-  const [speedMultiplier, setSpeedMultiplier] = useState<number>(1); // 游戏速度倍数
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [advisorVisible, setAdvisorVisible] = useState(false);
   
   // 🏆 排行榜相关状态
   const [showLeaderboardConfirm, setShowLeaderboardConfirm] = useState(false);
@@ -130,7 +76,7 @@ export default function Page() {
   const [currentRank, setCurrentRank] = useState<number | undefined>();
   const [currentPlayerId, setCurrentPlayerId] = useState<string>('');
   const [pendingReturnRate, setPendingReturnRate] = useState(0);
-  const [leaderboardError, setLeaderboardError] = useState('');  // 🏆 服务器错误信息
+  const [leaderboardError, setLeaderboardError] = useState('');
   
   const trading = useTradingLogic(100000);
   
@@ -140,8 +86,7 @@ export default function Page() {
   // 💡 Toast 状态管理
   const { toast, showToast } = useToast();
   
-  // 💡 交易标记存储（使用 ref 确保位置固定不变）
-  // 一旦标记创建，其时间戳就不会再改变，防止随 candles 更新而漂移
+  // 💡 交易标记存储
   const tradeMarkersRef = useRef<TradeMarker[]>([]);
   const [, forceUpdate] = useState(0);
 
@@ -154,17 +99,14 @@ export default function Page() {
     lastDecision: decisionsRef.current[decisionsRef.current.length - 1] || null
   });
 
-  // 💡 添加交易标记的函数（在交易发生时立即确定时间戳，不再改变）
+  // 💡 添加交易标记的函数
   const addTradeMarker = (action: 'BUY' | 'SELL', percentage: number, price: number) => {
     const now = Date.now();
     const decisionTime = Math.floor(now / 1000);
     
-    // 找到最接近当前时间的 K 线（确保标记精确对应时间点）
-    // 使用当前可见的最后一个 K 线，或找到时间最接近的 K 线
     let markerTime = decisionTime;
     
     if (candles && candles.length > 0) {
-      // 找到时间最接近的 K 线（向前查找，确保标记在正确的 K 线上）
       const sortedCandles = [...candles].sort((a, b) => a.time - b.time);
       let closestCandle = sortedCandles[0];
       let minDiff = Math.abs(closestCandle.time - decisionTime);
@@ -177,11 +119,9 @@ export default function Page() {
         }
       }
       
-      // 使用找到的 K 线时间，确保标记固定在这个时间点
       markerTime = closestCandle.time;
     }
     
-    // 创建标记并存储（时间戳一旦确定就不再改变）
     const marker: TradeMarker = {
       time: markerTime,
       position: action === 'BUY' ? 'belowBar' : 'aboveBar',
@@ -191,10 +131,9 @@ export default function Page() {
     };
     
     tradeMarkersRef.current = [...tradeMarkersRef.current, marker];
-    forceUpdate(v => v + 1); // 触发重新渲染
+    forceUpdate(v => v + 1);
   };
 
-  // Auto-show advisor when message updates
   useEffect(() => {
     if (advisorMessage) {
       setAdvisorVisible(true);
@@ -202,10 +141,11 @@ export default function Page() {
   }, [advisorMessage]);
 
   const MIN_PLAY_TIME = 180;
-  const remainingTime = Math.max(0, MIN_PLAY_TIME - gameTime);
+  const gameTimeSeconds = Math.floor(gameTime);
+  const remainingTime = Math.max(0, MIN_PLAY_TIME - gameTimeSeconds);
 
   const handleTerminateClick = () => {
-    if (gameTime < MIN_PLAY_TIME) {
+    if (gameTimeSeconds < MIN_PLAY_TIME) {
       setShowTerminateWarning(true);
     } else {
       finishGame();
@@ -214,7 +154,7 @@ export default function Page() {
 
   const finishGame = async () => {
     setIsPaused(true);
-    setIsGenerating(true); // 💡 开始生成，显示加载弹窗
+    setIsGenerating(true);
 
     try {
       const payload: GameSubmitPayload = {
@@ -236,12 +176,9 @@ export default function Page() {
         setReportData(result.data);
         setShowReport(true);
         
-        // 🏆 检查是否满足排行榜条件（游戏时长>=3分钟）
-        if (gameTime >= MIN_PLAY_TIME) {
-          // 计算收益率
+        if (gameTimeSeconds >= MIN_PLAY_TIME) {
           const returnRate = parseFloat(result.data.scores.returnRate);
           setPendingReturnRate(returnRate);
-          // 延迟显示排行榜确认框（等报告弹窗关闭后）
         }
       } else {
         alert("报告生成失败，请检查控制台。");
@@ -249,14 +186,13 @@ export default function Page() {
     } catch (e) {
       console.error("生成报告失败:", e);
     } finally {
-      setIsGenerating(false); // 💡 结束生成
+      setIsGenerating(false);
     }
   };
 
-  // 🏆 上传排行榜
   const handleLeaderboardUpload = async (nickname: string) => {
     setIsUploading(true);
-    setLeaderboardError('');  // 清除之前的错误
+    setLeaderboardError('');
     try {
       const response = await fetch('/api/leaderboard', {
         method: 'POST',
@@ -276,7 +212,6 @@ export default function Page() {
         showToast(`恭喜！你的排名：第 ${result.rank} 名`, 'success');
         setShowLeaderboardConfirm(false);
       } else {
-        // 🏆 显示错误信息，不关闭弹窗让用户重新输入
         setLeaderboardError(result.error || '上传失败');
       }
     } catch (e) {
@@ -287,7 +222,6 @@ export default function Page() {
     }
   };
 
-  // 💡 修复：更新 handleManualTrade 以接受百分比
   const handleManualTrade = (action: 'BUY' | 'SELL', percentage: number) => {
     if (action === 'BUY') trading.handleBuy(percentage);
     if (action === 'SELL') trading.handleSell(percentage);
@@ -301,30 +235,26 @@ export default function Page() {
       newsImpact: 0,
       eventType: "MANUAL",
       timestamp: Date.now(),
-      ticker: "SPX", // Example ticker
-      pnl: 0, // Calculate if possible, or leave for backend
-      percentage  // 💡 添加交易百分比
+      ticker: "SPX",
+      pnl: 0,
+      percentage
     };
     
     decisionsRef.current.push(decision);
-    
-    // 💡 添加交易标记（时间戳一旦确定就固定不变）
     addTradeMarker(action, percentage, lastPrice);
     
-    // 💡 显示操作成功提示
     const actionText = action === 'BUY' ? '买入' : '卖出';
     showToast(`操作成功：${actionText} ${(percentage * 100).toFixed(0)}% 资金`, 'success');
     
     console.log(`[Manual Trade Logged] ${action} ${percentage * 100}% at ${lastPrice}`);
   };
 
-  // 💡 修复：更新 handleDecision 以使用新的 API
-  const handleDecision = (action: 'BUY' | 'SELL' | 'STAY') => {
+  const handleDecision = (action: 'BUY' | 'SELL' | 'STAY', tradePct?: number) => {
     const hesitation = Date.now() - modalStartTime.current;
+    const pct = tradePct ?? 1.0;
     
-    // 弹窗决策默认全仓 (100%)
-    if (action === 'BUY') trading.handleBuy(1.0);
-    if (action === 'SELL') trading.handleSell(1.0);
+    if (action === 'BUY') trading.handleBuy(pct);
+    if (action === 'SELL') trading.handleSell(pct);
 
     const decision: UserDecision = {
       newsId: activeModalEvent?.news[0].news_id || "UNKNOWN",
@@ -336,23 +266,72 @@ export default function Page() {
       eventType: activeModalEvent?.news[0].event_type || "UNKNOWN",
       timestamp: Date.now(),
       relatedNewsContent: activeModalEvent?.news[0].headline,
-      percentage: action !== 'STAY' ? 1.0 : undefined  // 💡 弹窗决策为 100%
+      percentage: action !== 'STAY' ? pct : undefined
     };
 
     decisionsRef.current.push(decision);
     
-    // 💡 添加交易标记（仅对 BUY 和 SELL 操作）
     if (action !== 'STAY') {
-      addTradeMarker(action, 1.0, lastPrice);
+      addTradeMarker(action, pct, lastPrice);
     }
     
     setActiveModalEvent(null);
     setIsPaused(false);
   };
 
+  // 💎 处理情报决策
+  const handleIntelDecision = (action: 'BUY' | 'SELL' | 'STAY', tradePct?: number) => {
+    const pct = tradePct ?? 1.0;
+    if (action === 'BUY') trading.handleBuy(pct);
+    if (action === 'SELL') trading.handleSell(pct);
+
+    const decision: UserDecision = {
+      newsId: activeIntel?.news_id || "INTEL_UNKNOWN",
+      action: action,
+      hesitationMs: 0,
+      currentPrice: lastPrice,
+      pnlPercent: trading.plPercent || 0,
+      newsImpact: activeIntel?.impact_score || 0,
+      eventType: activeIntel?.event_type || "PAID_INTEL",
+      timestamp: Date.now(),
+      relatedNewsContent: activeIntel?.headline,
+      percentage: action !== 'STAY' ? pct : undefined
+    };
+
+    decisionsRef.current.push(decision);
+
+    if (action !== 'STAY') {
+      addTradeMarker(action, pct, lastPrice);
+    }
+
+    setActiveIntel(null);
+    setIsPaused(false);
+
+    const actionText = action === 'BUY' ? '加仓' : action === 'SELL' ? '清仓' : '观望';
+    showToast(`情报决策：${actionText}`, 'success');
+  };
+
+  // 💎 购买情报处理
+  const onPurchaseIntel = () => {
+    const currentCash = trading.cash;
+    const result = handlePurchaseIntel(currentCash);
+
+    if (result.noIntel) {
+      showToast('暂无新情报可用', 'error');
+    } else if (!result.success) {
+      showToast(`现金不足，购买情报需要至少 ${result.cost.toLocaleString()} 元`, 'error');
+    } else {
+      trading.deductCash(result.cost);
+      showToast(`情报购买成功！花费 ${result.cost.toLocaleString()} 元`, 'success');
+    }
+  };
+
   useEffect(() => {
     if (lastPrice) trading.updatePrice(lastPrice);
   }, [lastPrice, trading]);
+
+  // 💎 判断是否可以购买情报（最低需要现金且存在情报）
+  const canPurchaseIntel = trading.cash >= INTEL_MIN_COST && remainingIntelCount > 0;
 
   if (!mounted) return <div className="min-h-screen bg-black" />;
 
@@ -380,7 +359,7 @@ export default function Page() {
               为了生成更准确的分析报告，建议游戏时间至少达到 <span className="text-yellow-400 font-bold">3分钟</span>。
             </p>
             <p className="text-gray-400 text-sm mb-6">
-              当前已游玩：<span className="text-white font-mono">{Math.floor(gameTime / 60)}分{gameTime % 60}秒</span>
+              当前已游玩：<span className="text-white font-mono">{Math.floor(gameTimeSeconds / 60)}分{gameTimeSeconds % 60}秒</span>
               <br />
               建议再玩：<span className="text-yellow-400 font-mono">{Math.floor(remainingTime / 60)}分{remainingTime % 60}秒</span>
             </p>
@@ -407,8 +386,7 @@ export default function Page() {
           data={reportData} 
           onClose={() => {
             setShowReport(false);
-            // 🏆 关闭报告后，如果满足条件则弹出排行榜确认框
-            if (gameTime >= MIN_PLAY_TIME) {
+            if (gameTimeSeconds >= MIN_PLAY_TIME) {
               setShowLeaderboardConfirm(true);
             } else {
               window.location.reload();
@@ -417,22 +395,20 @@ export default function Page() {
         />
       )}
       
-      {/* 🏆 排行榜上传确认弹窗 */}
       <LeaderboardConfirmModal
         isOpen={showLeaderboardConfirm}
         returnRate={pendingReturnRate}
-        gameTime={gameTime}
+  gameTime={gameTimeSeconds}
         onConfirm={handleLeaderboardUpload}
         onDecline={() => {
           setShowLeaderboardConfirm(false);
-          setLeaderboardError('');  // 清除错误
+          setLeaderboardError('');
           window.location.reload();
         }}
         isUploading={isUploading}
         serverError={leaderboardError}
       />
       
-      {/* 🏆 排行榜展示弹窗 */}
       <LeaderboardModal
         isOpen={showLeaderboard}
         onClose={() => setShowLeaderboard(false)}
@@ -441,6 +417,13 @@ export default function Page() {
       />
       
       <BreakingNewsModal isOpen={!!activeModalEvent} eventData={activeModalEvent} onDecision={handleDecision} />
+
+      <IntelDecisionModal
+        isOpen={!!activeIntel}
+        intel={activeIntel}
+        onDecision={handleIntelDecision}
+      />
+      
       <GameHeader
         totalPL={trading.plPercent}
         entryPrice={trading.entryPrice}
@@ -451,18 +434,18 @@ export default function Page() {
         onTerminate={handleTerminateClick}
         remainingTime={remainingTime}
         dashboardId="onboarding-top-dashboard"
-        onShowGuide={startOnboarding} // 💡 Pass function
+        onShowGuide={startOnboarding}
+        onPurchaseIntel={onPurchaseIntel}
+        canPurchaseIntel={canPurchaseIntel}
         speedMultiplier={speedMultiplier}
-        onSpeedChange={(v: number) => setSpeedMultiplier(v)}
+        onSpeedChange={setSpeedMultiplier}
       />
 
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 mt-4">
-        {/* Left Column: Chart & Controls */}
         <div className="lg:col-span-8 flex flex-col gap-3 lg:gap-4">
           <div className="relative group">
             <MarketChart data={candles} markers={tradeMarkersRef.current} id="onboarding-market-chart" />
 
-            {/* 🤖 Robo Advisor Alert - Overlay Position */}
             {advisorMessage && advisorVisible && (
               <div className={`absolute bottom-4 left-4 right-4 md:right-auto md:w-96 z-20 p-3 border-l-4 rounded-r shadow-lg backdrop-blur-md animate-fade-in transition-all duration-300 ${
                 advisorMood === 'panic' ? 'bg-red-900/80 border-red-500 text-red-200' :
@@ -491,20 +474,17 @@ export default function Page() {
               entryPrice={trading.entryPrice} 
               currentPrice={lastPrice} 
               plPercent={trading.plPercent} 
-              // 💡 修复：传递百分比参数
               onBuy={(pct) => handleManualTrade('BUY', pct)} 
               onSell={(pct) => handleManualTrade('SELL', pct)}
               id="onboarding-trade-console"
           />
         </div>
 
-        {/* Right Column: News Feed */}
         <div className="lg:col-span-4 min-h-[500px]">
           <NewsPanel news={visibleNews} id="onboarding-news-feed" />
         </div>
       </div>
       
-      {/* 🤖 AI助手组件 */}
       <AIAssistant
         isOpen={isAIAssistantOpen}
         messages={aiMessages}
@@ -529,16 +509,17 @@ export default function Page() {
         }}
       />
 
-      {/* 🏆 排行榜悬浮按钮 */}
-      <button
-        onClick={() => setShowLeaderboard(true)}
-        className="fixed bottom-6 right-24 z-50 w-14 h-14 bg-yellow-600 hover:bg-yellow-500 text-black rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110"
-        title="查看排行榜"
-      >
-        <span className="text-2xl">🏆</span>
-      </button>
+      {!isAIAssistantOpen && (
+        <button
+          onClick={() => toggleAIChat()}
+          className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 flex items-center justify-center"
+          title="AI 助手"
+        >
+          <span className="text-2xl">🤖</span>
+          <span className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full animate-pulse"></span>
+        </button>
+      )}
       
-      {/* 💡 Toast 提示组件 */}
       <Toast message={toast.message} type={toast.type} visible={toast.visible} />
     </main>
   );

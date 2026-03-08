@@ -1,0 +1,802 @@
+[
+  {
+    "news_id": "INTEL_BULL_01",
+    "headline": "【绝密】央行货币政策委员会特别会议纪要流出，拟于本周末宣布超预期降准50个基点。",
+    "event_type": "POLICY_LEAK",
+    "impact_score": 0.12,
+    "ai_prompt": "这份高代价获取的纪要意味着向市场注入上万亿的廉价资金。大盘的干旱即将迎来暴雨，你的多头仓位准备好迎接洪峰了吗？",
+    "explanation": "【降准】：降低商业银行存款准备金率，释放更多资金进入市场，属重大利好。"
+  },
+  {
+    "news_id": "INTEL_BULL_02",
+    "headline": "【异动】量化监控终端显示，被视为'国家队'的数个神秘席位正在通过大型宽基ETF持续扫货。",
+    "event_type": "INSTITUTIONAL_MOVE",
+    "impact_score": 0.10,
+    "ai_prompt": "当'无形之手'开始托底，任何技术面的破位都可以被无视。跟上巨头资金的步伐，还是质疑他们的决心？",
+    "explanation": "【国家队】：指代表国家意志进行投资的金融机构，如社保基金、汇金公司等；【ETF】：交易型开放式指数基金。"
+  },
+  {
+    "news_id": "INTEL_BULL_03",
+    "headline": "【内幕】监管高层正在起草一份关于'全面暂停新增融券规模'的指导意见。",
+    "event_type": "REGULATORY_SUPPORT",
+    "impact_score": 0.09,
+    "ai_prompt": "切断做空者的子弹，是市场止跌的最直接物理手段。当空头失去弹药，你会选择立刻加入多头的反攻吗？",
+    "explanation": "【融券】：借入证券卖出，预期价格下跌后再买回，即做空。"
+  },
+  {
+    "news_id": "INTEL_BULL_04",
+    "headline": "【研报初稿】华尔街顶级投行亚太区宏观团队连夜修改报告，将中国A股评级从'中性'上调至'超配'。",
+    "event_type": "FOREIGN_CAPITAL",
+    "impact_score": 0.08,
+    "ai_prompt": "外资的重新定价往往预示着一轮波段行情的开启。当全球资本重新审视这里的估值，你是否应该赶在研报公开发布前抢占先机？",
+    "explanation": "【超配】：建议在投资组合中分配高于基准的资产比例，表示看好。"
+  },
+  {
+    "news_id": "INTEL_BULL_05",
+    "headline": "【高层动向】某超级城市获批设立'国家级金融科技先行示范区'，配套万亿级基建专项债。",
+    "event_type": "FISCAL_STIMULUS",
+    "impact_score": 0.11,
+    "ai_prompt": "万亿级的真金白银是拉动大盘最粗暴的引擎。大基建与大金融的狂欢即将开始，你的视角是否已经切换到进攻模式？",
+    "explanation": "【专项债】：地方政府为特定项目发行的债券，是稳增长的重要工具。"
+  },
+  {
+    "news_id": "INTEL_BULL_06",
+    "headline": "【独家】保险资金权益类投资上限确认将上调5个百分点，数千亿长线资金获准入市。",
+    "event_type": "LIQUIDITY_INJECTION",
+    "impact_score": 0.10,
+    "ai_prompt": "险资是市场里最有耐心的猎手。当他们的狩猎范围被扩大，那些跌出价值的核心资产将迎来猛烈的抢筹。你嗅到血腥味了吗？",
+    "explanation": "【险资】：保险公司的资金，以长期稳健投资为主。"
+  },
+  {
+    "news_id": "INTEL_BULL_07",
+    "headline": "【宏观前瞻】国家统计局内部核对数据显示，即将公布的PMI指数将强势重返荣枯线之上。",
+    "event_type": "MACRO_BEAT",
+    "impact_score": 0.08,
+    "ai_prompt": "数据是经济的温度计。提前知道春天的到来，能让你在寒冬的最后几天里坚定持仓。这是属于勇敢者的奖励。",
+    "explanation": "【PMI】：采购经理指数，50（荣枯线）以上代表经济扩张，以下代表收缩。"
+  },
+  {
+    "news_id": "INTEL_BULL_08",
+    "headline": "【密电】四大国有银行接到窗口指导，下半月将大幅下调存量房贷利率。",
+    "event_type": "POLICY_LEAK",
+    "impact_score": 0.09,
+    "ai_prompt": "释放居民消费力的终极大招。当人们不用再为高额房贷发愁，资金就会流向消费和投资。这是影响经济底盘的重磅信号。",
+    "explanation": "【存量房贷】：已经发放的住房贷款。"
+  },
+  {
+    "news_id": "INTEL_BULL_09",
+    "headline": "【并购】国资委牵头，两大万亿级航运央企即将启动实质性战略重组。",
+    "event_type": "M_AND_A",
+    "impact_score": 0.08,
+    "ai_prompt": "央企重组往往能点燃整个市场的炒作热情。这种巨无霸级别的合并，是对'中字头'估值的一次全面重塑。",
+    "explanation": "【重组】：企业间的合并与资产重组，通常带来规模效应。"
+  },
+  {
+    "news_id": "INTEL_BULL_10",
+    "headline": "【清算流出】北向资金（外资）的期权席位在过去两小时内平掉了80%的看跌期权头寸。",
+    "event_type": "INSTITUTIONAL_MOVE",
+    "impact_score": 0.09,
+    "ai_prompt": "最敏锐的海外做空者正在缴械投降。当天空不再有乌云，大盘的起飞只缺一个借口。你会是那个点火的人吗？",
+    "explanation": "【看跌期权】：赋予持有者在未来以特定价格卖出资产的权利，常用于做空或避险。"
+  },
+  {
+    "news_id": "INTEL_BULL_11",
+    "headline": "【产业前沿】工信部将发布关于加快固态电池产业化的扶持文件，补贴力度空前。",
+    "event_type": "SECTOR_BOOM",
+    "impact_score": 0.07,
+    "ai_prompt": "新能源是沪深300的重头戏。一次颠覆性的技术革命加上国家背书，足以拉动整个成长股板块的估值中枢。",
+    "explanation": "【固态电池】：下一代电池技术，安全性更高，能量密度更大。"
+  },
+  {
+    "news_id": "INTEL_BULL_12",
+    "headline": "【流动性】财政部决定提前下达明年部分新增地方政府债务限额，总规模超2万亿。",
+    "event_type": "FISCAL_STIMULUS",
+    "impact_score": 0.12,
+    "ai_prompt": "这是真正的'大放水'预演。在流动性泛滥的前夜，持有现金是最愚蠢的决定，你的筹码都在场内吗？",
+    "explanation": "【债务限额】：地方政府可以举借债务的最高额度。"
+  },
+  {
+    "news_id": "INTEL_BULL_13",
+    "headline": "【监测】国内最大的几家主观多头私募，本周仓位已悄然从60%提升至满仓状态。",
+    "event_type": "INSTITUTIONAL_MOVE",
+    "impact_score": 0.08,
+    "ai_prompt": "游资与私募的嗅觉永远是最灵敏的。当最聪明的本土资金选择'满仓梭哈'，你还打算在场外观望多久？",
+    "explanation": "【私募】：面向特定合格投资者非公开发行的基金。"
+  },
+  {
+    "news_id": "INTEL_BULL_14",
+    "headline": "【外交进展】中美经贸磋商释放重大利好，一项关键的高科技出口限制将被豁免。",
+    "event_type": "GEOPOLITICAL_EASE",
+    "impact_score": 0.10,
+    "ai_prompt": "压在科技股头顶的最大阴霾散去。地缘风险的缓和是提升全球资金风险偏好的最佳催化剂。",
+    "explanation": "【豁免】：免除限制或许可要求。"
+  },
+  {
+    "news_id": "INTEL_BULL_15",
+    "headline": "【资金面】央行公开市场操作连续五日净投放，且意外降低了7天期逆回购利率。",
+    "event_type": "LIQUIDITY_INJECTION",
+    "impact_score": 0.09,
+    "ai_prompt": "降息的实质性动作比任何口头承诺都有效。资金成本的降低，直接提高了所有生息资产的内在价值。",
+    "explanation": "【逆回购】：央行向市场投放流动性的操作。"
+  },
+  {
+    "news_id": "INTEL_BULL_16",
+    "headline": "【传闻】有关部门正研究设立'平准基金'，初步规模暂定为1.5万亿元人民币。",
+    "event_type": "POLICY_LEAK",
+    "impact_score": 0.14,
+    "ai_prompt": "这是市场的'核武器'。一旦平准基金传闻发酵，所有的空头都会面临被绞杀的风险。立刻买入，是对政策最大的尊重。",
+    "explanation": "【平准基金】：政府设立的专门用于稳定非理性波动的股市基金。"
+  },
+  {
+    "news_id": "INTEL_BULL_17",
+    "headline": "【微观信号】排名前十的头部券商，上周新增开户数环比暴增300%。",
+    "event_type": "RETAIL_FOMO",
+    "impact_score": 0.07,
+    "ai_prompt": "增量资金正在路上。当街头巷尾再次谈论股票，大盘将迎来最猛烈的'韭菜推土机'行情。你准备好把筹码卖给他们了吗？",
+    "explanation": "【新增开户数】：衡量散户入市意愿的重要情绪指标。"
+  },
+  {
+    "news_id": "INTEL_BULL_18",
+    "headline": "【财报泄露】股王'贵州茅台'及'宁德时代'的三季报净利润大幅超出机构最乐观预期。",
+    "event_type": "EARNINGS_BEAT",
+    "impact_score": 0.08,
+    "ai_prompt": "巨无霸的业绩是沪深300的定海神针。当核心资产证明了自己的赚钱能力，大盘的估值底就被彻底夯实了。",
+    "explanation": "【三季报】：上市公司第三季度的财务报告。"
+  },
+  {
+    "news_id": "INTEL_BULL_19",
+    "headline": "【政策红利】针对房地产企业的'白名单'融资机制落地，首批万亿信贷支持已发放到位。",
+    "event_type": "REAL_ESTATE_BAILOUT",
+    "impact_score": 0.11,
+    "ai_prompt": "悬在金融系统头顶的地产定时炸弹被拆除了引信。系统性风险解除的瞬间，就是全市场资产重估的开始。",
+    "explanation": "【白名单】：符合条件、可获得融资支持的优质房地产项目名单。"
+  },
+  {
+    "news_id": "INTEL_BULL_20",
+    "headline": "【汇率防线】离岸人民币兑美元汇率在央行干预下暴涨1000个基点，打爆大量空头。",
+    "event_type": "CURRENCY_STRENGTH",
+    "impact_score": 0.09,
+    "ai_prompt": "本币升值是人民币资产走强的核心驱动力。外资为了避免汇率损失将疯狂回流A股。这是一场属于多头的狂欢。",
+    "explanation": "【基点】：利率或汇率变动的单位，1个基点等于0.01%。"
+  },
+  {
+    "news_id": "INTEL_BULL_21",
+    "headline": "【内幕】证监会拟全面放宽上市公司并购重组条件，鼓励'硬科技'跨界并购。",
+    "event_type": "REGULATORY_SUPPORT",
+    "impact_score": 0.07,
+    "ai_prompt": "并购重组是资本市场永恒的炒作主题。政策的松绑将释放极大的企业活力，大盘的想象空间被彻底打开。",
+    "explanation": "【并购重组】：企业通过收购、兼并等方式进行资产整合。"
+  },
+  {
+    "news_id": "INTEL_BULL_22",
+    "headline": "【产业数据】乘联会内部数据：本月新能源汽车渗透率首次突破50%历史大关。",
+    "event_type": "SECTOR_BOOM",
+    "impact_score": 0.06,
+    "ai_prompt": "一个时代的拐点到来了。代表新经济的板块将获得更高的估值溢价，这将带动整个指数的重心上移。",
+    "explanation": "【渗透率】：某产品在特定市场中的销售占比。"
+  },
+  {
+    "news_id": "INTEL_BULL_23",
+    "headline": "【资金流向】多只长期停滞的主动型公募基金，突然在同一天解除了大额申购限制。",
+    "event_type": "INSTITUTIONAL_MOVE",
+    "impact_score": 0.07,
+    "ai_prompt": "机构打开钱袋子，说明他们认为目前的点位有足够的安全边际。机构正在吸筹，你还在犹豫什么？",
+    "explanation": "【申购限制】：基金为了控制规模或由于不看好后市而限制投资者买入的行为。"
+  },
+  {
+    "news_id": "INTEL_BULL_24",
+    "headline": "【政策前瞻】最高规格会议定调明年经济工作，将以'前所未有'的力度扩内需。",
+    "event_type": "MACRO_WHISPER",
+    "impact_score": 0.10,
+    "ai_prompt": "最高层的定调决定了未来一年的主线。'前所未有'四个字足以让所有的悲观预期粉碎。大趋势面前，顺势而为是唯一的出路。",
+    "explanation": "【扩内需】：通过政策刺激国内消费和投资需求。"
+  },
+  {
+    "news_id": "INTEL_BULL_25",
+    "headline": "【金融改革】有关部门考虑将A股交易时间延长，并逐步试点T+0交易制度。",
+    "event_type": "MARKET_REFORM",
+    "impact_score": 0.08,
+    "ai_prompt": "制度的变革将极大提升市场的流动性。流动性溢价是股市上涨的春药，这则情报价值连城。",
+    "explanation": "【T+0】：当天买入的股票可以当天卖出的交易制度。"
+  },
+  {
+    "news_id": "INTEL_BULL_26",
+    "headline": "【海外资金】中东主权财富基金宣布将在中国设立亚太总部，首期投入500亿美元配置A股。",
+    "event_type": "FOREIGN_CAPITAL",
+    "impact_score": 0.09,
+    "ai_prompt": "真正的'石油土豪'带着真金白银来了。长期战略资本的入驻，是对中国核心资产最强有力的背书。",
+    "explanation": "【主权财富基金】：由国家政府控制的投资基金。"
+  },
+  {
+    "news_id": "INTEL_BULL_27",
+    "headline": "【基建】三峡集团及国家电网公布万亿级别的'特高压及水利工程'联合招标计划。",
+    "event_type": "FISCAL_STIMULUS",
+    "impact_score": 0.08,
+    "ai_prompt": "大型基建落地是托底经济最有效的手段。产业链上下游的利润保障，将为大盘提供坚实的底部支撑。",
+    "explanation": "【特高压】：远距离、大容量的电力输送技术。"
+  },
+  {
+    "news_id": "INTEL_BULL_28",
+    "headline": "【独家】大型商业银行即将实施本年度第三次存款利率下调。",
+    "event_type": "POLICY_LEAK",
+    "impact_score": 0.09,
+    "ai_prompt": "把钱赶出银行！当存款不再赚钱，逐利的资本将被迫涌入股市寻找收益。这是资金面的重磅推力。",
+    "explanation": "【存款利率】：银行支付给存款人的利息比率。"
+  },
+  {
+    "news_id": "INTEL_BULL_29",
+    "headline": "【企业回购】沪深两市超50家千亿市值龙头企业，集体在同一天发布大额注销式回购公告。",
+    "event_type": "CORPORATE_ACTION",
+    "impact_score": 0.08,
+    "ai_prompt": "注销式回购是提升股票价值最硬核的方式。管理层用真金白银告诉你：我们的股票太便宜了！",
+    "explanation": "【注销式回购】：公司买回自己的股票并注销，减少总股本，从而提高每股收益。"
+  },
+  {
+    "news_id": "INTEL_BULL_30",
+    "headline": "【宏观数据】海关总署未公开数据显示，本月出口总额同比增速惊人地达到15%。",
+    "event_type": "MACRO_BEAT",
+    "impact_score": 0.07,
+    "ai_prompt": "出口是拉动经济的三驾马车之一。大幅超预期的出口数据将打破关于'全球需求衰退'的鬼故事，多头阵营将迎来强援。",
+    "explanation": "【同比增速】：与去年同期相比的增长幅度。"
+  },
+  {
+    "news_id": "INTEL_BULL_31",
+    "headline": "【医药】医保局新一轮集采规则大幅温和，创新药企业保留了较高的利润空间。",
+    "event_type": "SECTOR_BOOM",
+    "impact_score": 0.06,
+    "ai_prompt": "悬在医药板块头顶的达摩克利斯之剑终于落下，且并没有那么锋利。板块估值的修复将为大盘贡献重要的做多力量。",
+    "explanation": "【集采】：国家组织的药品集中采购，通常会大幅压低药价。"
+  },
+  {
+    "news_id": "INTEL_BULL_32",
+    "headline": "【流动性】公募基金最新季报显示，其手头的现金储备比例创下历史新高，弹药充足。",
+    "event_type": "INSTITUTIONAL_MOVE",
+    "impact_score": 0.07,
+    "ai_prompt": "子弹已经上膛，只缺一个扣动扳机的理由。当庞大的现金储备转向进攻，没有任何空头能够阻挡。",
+    "explanation": "【现金储备】：基金资产中未投资于股票或债券，以现金形式保留的部分。"
+  },
+  {
+    "news_id": "INTEL_BULL_33",
+    "headline": "【政策护盘】证监会连夜发文，严厉打击恶意做空，并暂停部分量化机构的程序化交易接口。",
+    "event_type": "REGULATORY_SUPPORT",
+    "impact_score": 0.09,
+    "ai_prompt": "监管层直接拔掉了空头的网线！这是极其罕见的行政干预，大盘必将以剧烈的反弹来回应这种保护。",
+    "explanation": "【恶意做空】：利用资金优势或虚假信息，蓄意打压股价牟利的行为。"
+  },
+  {
+    "news_id": "INTEL_BULL_34",
+    "headline": "【科技突破】华为海思内部大会宣布，新一代核心芯片的良品率已达到全面商业化标准。",
+    "event_type": "SECTOR_BOOM",
+    "impact_score": 0.07,
+    "ai_prompt": "自主可控的底层突破！这不仅是科技板块的狂欢，更是整个A股市场情绪的强心剂。科技牛市的号角吹响了。",
+    "explanation": "【良品率】：生产出的合格产品占总产量的比例。"
+  },
+  {
+    "news_id": "INTEL_BULL_35",
+    "headline": "【外汇】美联储主席在闭门会议中暗示，本轮加息周期已经彻底结束，下半年考虑降息。",
+    "event_type": "GLOBAL_MACRO",
+    "impact_score": 0.10,
+    "ai_prompt": "全球资金流动的水龙头即将重新打开。美元加息周期的结束，意味着新兴市场（包括A股）将迎来久违的流动性盛宴。",
+    "explanation": "【加息周期】：央行连续提高基准利率的时期，通常会导致资金回流本国。"
+  },
+  {
+    "news_id": "INTEL_BULL_36",
+    "headline": "【房地产】四个一线城市即将同步宣布全面取消房屋限购政策。",
+    "event_type": "POLICY_LEAK",
+    "impact_score": 0.11,
+    "ai_prompt": "最后的枷锁被解开。一线城市的虹吸效应将瞬间激活死水一潭的楼市，大金融板块将闻风起舞。",
+    "explanation": "【限购】：限制特定人群购买房产的数量或资格的政策。"
+  },
+  {
+    "news_id": "INTEL_BULL_37",
+    "headline": "【资金】社保基金新开立了多个A股证券账户，为近五年来首次大规模扩表。",
+    "event_type": "INSTITUTIONAL_MOVE",
+    "impact_score": 0.09,
+    "ai_prompt": "真正的'老钱'进场了。社保基金的入市不仅带来资金，更带来了国家对当前点位的绝对认可。",
+    "explanation": "【扩表】：资产负债表的扩张，这里指增加投资规模。"
+  },
+  {
+    "news_id": "INTEL_BULL_38",
+    "headline": "【消费】双十一内部预售数据显示，高端消费品订单增速惊人，中产阶级消费力意外复苏。",
+    "event_type": "MACRO_BEAT",
+    "impact_score": 0.06,
+    "ai_prompt": "消费是经济的底色。当人们又开始大手大脚花钱，所有的悲观宏观模型都需要被重写。做多核心资产是明智之举。",
+    "explanation": "【消费力】：消费者购买商品和服务的经济能力。"
+  },
+  {
+    "news_id": "INTEL_BULL_39",
+    "headline": "【技术面】多款顶级量化模型同时发出级别最高的'底部分型'买入信号，胜率设定为95%。",
+    "event_type": "ALGO_ALERT",
+    "impact_score": 0.08,
+    "ai_prompt": "机器没有感情，只有概率。当所有冰冷的算法都在指向做多，你是否愿意相信数据的力量？",
+    "explanation": "【底部分型】：技术分析中预示价格见底反转的K线组合形态。"
+  },
+  {
+    "news_id": "INTEL_BULL_40",
+    "headline": "【传闻】中美两国领导人有望在下个月举行双边会晤，将签署多项经贸合作协议。",
+    "event_type": "GEOPOLITICAL_EASE",
+    "impact_score": 0.11,
+    "ai_prompt": "和平与发展是股市最大的利好。这种级别的宏观利好预期，足以让资金不顾一切地进场抢筹。",
+    "explanation": "【双边会晤】：两国领导人之间的正式面对面会谈。"
+  },
+  {
+    "news_id": "INTEL_BEAR_01",
+    "headline": "【绝密】某西南省份的千亿级城投平台发生隐性债务违约，财政部紧急派工作组入驻。",
+    "event_type": "DEBT_DEFAULT",
+    "impact_score": -0.13,
+    "ai_prompt": "城投信仰破灭的第一块多米诺骨牌。一旦引爆，整个银行体系的坏账率将面临重新评估。大盘的根基正在动摇，快跑！",
+    "explanation": "【城投平台】：地方政府设立的融资平台公司，其债务常被视为有政府隐性担保。"
+  },
+  {
+    "news_id": "INTEL_BEAR_02",
+    "headline": "【内幕】证监会收到针对某千亿市值白马股的实名财务造假举报，已秘密立案侦查。",
+    "event_type": "ACCOUNTING_FRAUD",
+    "impact_score": -0.10,
+    "ai_prompt": "白马股的崩塌是市场情绪的毒药。当公认的优等生被查出作弊，资金对整个核心资产的信任都会崩盘。",
+    "explanation": "【白马股】：业绩优良、信息公开透明、长期稳定增长的蓝筹股。"
+  },
+  {
+    "news_id": "INTEL_BEAR_03",
+    "headline": "【预警】华尔街几大对冲基金正在通过离岸市场，疯狂做空富时中国A50期指。",
+    "event_type": "FOREIGN_CAPITAL",
+    "impact_score": -0.09,
+    "ai_prompt": "海外做空者嗅到了血腥味。在他们猛烈的火力覆盖下，A股开盘必将面临巨大的向下跳空压力。",
+    "explanation": "【富时中国A50】：由中国A股市场市值最大的50家公司组成的指数，外资常用于做空或对冲。"
+  },
+  {
+    "news_id": "INTEL_BEAR_04",
+    "headline": "【宏观噩耗】下周公布的社融数据极度惨淡，新增人民币贷款可能创下五年新低。",
+    "event_type": "MACRO_MISS",
+    "impact_score": -0.11,
+    "ai_prompt": "钱没有流入实体经济，经济的血液正在停止流动。这是最冷酷的宏观现实，任何反弹都是诱多逃命的机会。",
+    "explanation": "【社融数据】：社会融资规模，指实体经济从金融体系获得的资金总额。"
+  },
+  {
+    "news_id": "INTEL_BEAR_05",
+    "headline": "【监管重拳】官方拟出台最严新规，全面封杀所有量化高频交易及DMA业务。",
+    "event_type": "REGULATORY_CRACKDOWN",
+    "impact_score": -0.09,
+    "ai_prompt": "量化资金占了A股极大比例的成交量。拔掉他们的网线，意味着市场的流动性瞬间抽干。没有水，船只能搁浅。",
+    "explanation": "【量化高频】：利用计算机程序进行极高频次的自动交易；【DMA】：多空收益互换，杠杆交易工具。"
+  },
+  {
+    "news_id": "INTEL_BEAR_06",
+    "headline": "【外交风暴】美国商务部即将发布新一轮实体清单，将100家中国核心科技企业列入制裁。",
+    "event_type": "GEOPOLITICAL_TENSION",
+    "impact_score": -0.12,
+    "ai_prompt": "科技战的全面升级。科技股的估值将被打入冷宫，恐慌情绪将蔓延至全市场。这是无法对抗的宏观重力。",
+    "explanation": "【实体清单】：美国商务部发布的贸易黑名单，被列入的企业将受严格出口管制。"
+  },
+  {
+    "news_id": "INTEL_BEAR_07",
+    "headline": "【信托暴雷】国内排名前三的'中植系'财富管理公司全面停止兑付，涉案金额超三万亿。",
+    "event_type": "SHADOW_BANKING_CRISIS",
+    "impact_score": -0.14,
+    "ai_prompt": "财富绞肉机启动了。富裕阶层的资产一夜清零，引发的流动性危机将迫使他们抛售股票自救。暴风雨来了。",
+    "explanation": "【兑付】：按照约定支付本金和利息；【影子银行】：游离于常规银行体系之外的信用中介体系。"
+  },
+  {
+    "news_id": "INTEL_BEAR_08",
+    "headline": "【外汇失守】离岸人民币汇率单日暴跌1500个基点，突破重要心理关口。",
+    "event_type": "CURRENCY_WEAKNESS",
+    "impact_score": -0.10,
+    "ai_prompt": "汇率崩盘意味着资本在夺路而逃。外资的恐慌性撤退将像雪崩一样压垮大盘，做空是此时最理性的自保。",
+    "explanation": "【离岸人民币】：在中国大陆以外地区交易的人民币，汇率波动更自由。"
+  },
+  {
+    "news_id": "INTEL_BEAR_09",
+    "headline": "【资金面】央行出人意料地在公开市场连续大规模净回笼资金，市场利率瞬间飙升。",
+    "event_type": "LIQUIDITY_TIGHTENING",
+    "impact_score": -0.09,
+    "ai_prompt": "央行在收水！水位的下降会让所有的资产裸泳，高估值的板块将率先遭到屠杀。紧缩是股市的天敌。",
+    "explanation": "【净回笼】：央行从市场收回的资金多于投放的资金，导致流动性减少。"
+  },
+  {
+    "news_id": "INTEL_BEAR_10",
+    "headline": "【房地产】某宇宙级房企的美元债展期失败，即将正式宣布实质性违约。",
+    "event_type": "REAL_ESTATE_CRASH",
+    "impact_score": -0.12,
+    "ai_prompt": "太大了以至于不能倒的巨人倒下了。上下游无数供应商将陪葬，银行体系将计提巨额坏账。沪深300的半壁江山将被牵连。",
+    "explanation": "【展期】：推迟债务的偿还期限；【实质性违约】：不仅是技术性拖延，而是明确无法偿还债务。"
+  },
+  {
+    "news_id": "INTEL_BEAR_11",
+    "headline": "【产业寒冬】半导体协会内部数据：晶圆代工产能利用率跌破60%，库存面临巨额减值。",
+    "event_type": "SECTOR_BUST",
+    "impact_score": -0.08,
+    "ai_prompt": "科技周期的寒冬比预想的还要冷。业绩的雷声即将在几周后密集炸响，提前看到底牌的资金已经在撤退。",
+    "explanation": "【产能利用率】：实际生产能力与设计产能的比率；【减值】：资产价值低于账面价值时的财务处理。"
+  },
+  {
+    "news_id": "INTEL_BEAR_12",
+    "headline": "【机构平仓】多家公募基金触及清盘线，被迫在尾盘不计成本地抛售重仓蓝筹股。",
+    "event_type": "FORCED_LIQUIDATION",
+    "impact_score": -0.11,
+    "ai_prompt": "这就是流动性踩踏。当连最坚定的多头都被迫挥刀自宫，市场的下跌将没有任何理智可言。不要去接下落的飞刀。",
+    "explanation": "【清盘线】：基金净值下跌至约定的底线，必须强制清算并返还剩余资金给投资者。"
+  },
+  {
+    "news_id": "INTEL_BEAR_13",
+    "headline": "【政策紧缩】高层发文要求严控地方政府新增债务规模，停建一批重大基础设施项目。",
+    "event_type": "FISCAL_TIGHTENING",
+    "impact_score": -0.10,
+    "ai_prompt": "基建引擎熄火了。没有了政府的投资拉动，经济增速的预期将被大幅下调。周期股和基建股将遭遇惨烈杀跌。",
+    "explanation": "【地方政府债务】：地方政府发行的用于基础建设等项目的债券。"
+  },
+  {
+    "news_id": "INTEL_BEAR_14",
+    "headline": "【内幕交易】证监会宣布查处史上最大规模内幕交易案，涉及数十家公募及私募机构顶流。",
+    "event_type": "REGULATORY_CRACKDOWN",
+    "impact_score": -0.09,
+    "ai_prompt": "金融反腐的重锤砸下。机构大佬们现在自身难保，谁还有心思做多护盘？筹码的无序抛售即将到来。",
+    "explanation": "【内幕交易】：利用未公开的重大信息进行证券交易牟利的行为。"
+  },
+  {
+    "news_id": "INTEL_BEAR_15",
+    "headline": "【全球宏观】美国CPI数据远超预期，美联储可能在下个月直接加息75个基点。",
+    "event_type": "GLOBAL_MACRO",
+    "impact_score": -0.11,
+    "ai_prompt": "美元犹如超级抽水机，将疯狂吸走全球的流动性。外资流出的速度将成倍增加，A股难以独善其身。",
+    "explanation": "【CPI】：消费者价格指数，衡量通货膨胀的核心指标。"
+  },
+  {
+    "news_id": "INTEL_BEAR_16",
+    "headline": "【银行危机】两家区域性城商行因不良率飙升，被监管部门秘密接管。",
+    "event_type": "BANKING_CRISIS",
+    "impact_score": -0.13,
+    "ai_prompt": "银行的破产是金融系统的核裂变。虽然新闻被压着，但敏感的资金早已察觉。金融股的估值体系即将坍塌。",
+    "explanation": "【城商行】：城市商业银行；【不良率】：不良贷款占总贷款的比例。"
+  },
+  {
+    "news_id": "INTEL_BEAR_17",
+    "headline": "【微观断崖】电商平台双十一开门红数据泄露，交易额同比出现了史上首次双位数负增长。",
+    "event_type": "CONSUMPTION_DOWNGRADE",
+    "impact_score": -0.08,
+    "ai_prompt": "消费降级不再是段子，而是血淋淋的数据。大消费板块将迎来一轮惨烈的戴维斯双杀。你手里的茅台还香吗？",
+    "explanation": "【戴维斯双杀】：企业利润下滑和估值倍数收缩同时发生，导致股价暴跌。"
+  },
+  {
+    "news_id": "INTEL_BEAR_18",
+    "headline": "【外资流出】北向资金已连续20个交易日净流出，今日单日流出规模超200亿，创历史之最。",
+    "event_type": "FOREIGN_CAPITAL",
+    "impact_score": -0.09,
+    "ai_prompt": "外资用脚投票的决绝让人胆寒。当作为市场定价锚的外资疯狂逃离，本土机构也撑不住这个摇摇欲坠的盘面。",
+    "explanation": "【北向资金】：通过沪港通、深港通从香港进入内地A股市场的资金，通常指外资。"
+  },
+  {
+    "news_id": "INTEL_BEAR_19",
+    "headline": "【地缘黑天鹅】某大国突然宣布进入全国战备状态，全球大宗商品瞬间暴涨，股市闪崩。",
+    "event_type": "GEOPOLITICAL_TENSION",
+    "impact_score": -0.14,
+    "ai_prompt": "战争阴云是风险资产的绞肉机。在真正的生存危机面前，股票只是一串毫无意义的数字。清仓是唯一的理智。",
+    "explanation": "【黑天鹅】：难以预测，但一旦发生影响巨大的罕见事件。"
+  },
+  {
+    "news_id": "INTEL_BEAR_20",
+    "headline": "【IPO抽血】监管部门核准了三家'巨无霸'企业的IPO申请，预计募资超千亿，下周连发。",
+    "event_type": "LIQUIDITY_DRAIN",
+    "impact_score": -0.08,
+    "ai_prompt": "在极度干旱的市场里强行抽水。千亿级别的虹吸效应将把本就脆弱的流动性彻底榨干，大盘失血严重。",
+    "explanation": "【IPO】：首次公开募股，企业首次向公众发行股票融资。"
+  },
+  {
+    "news_id": "INTEL_BEAR_21",
+    "headline": "【券商暴雷】某头部券商自营盘违规加杠杆炒作巨亏上百亿，董事长被带走协助调查。",
+    "event_type": "FINANCIAL_SCANDAL",
+    "impact_score": -0.09,
+    "ai_prompt": "连最懂市场的券商都爆仓了，市场的恶劣程度可见一斑。券商板块的暴雷将直接拖累整个金融指数跳水。",
+    "explanation": "【自营盘】：证券公司使用自有资金进行证券买卖的业务。"
+  },
+  {
+    "news_id": "INTEL_BEAR_22",
+    "headline": "【减持潮】超百家上市公司重要股东在同一周内抛出顶格减持计划，大股东疯狂套现。",
+    "event_type": "INSIDER_SELLING",
+    "impact_score": -0.08,
+    "ai_prompt": "连企业老板都不想要自己的公司了，你凭什么帮他们接盘？这是一场蓄谋已久的财富转移，快跑吧。",
+    "explanation": "【减持】：上市公司大股东或高管卖出自己持有的股份。"
+  },
+  {
+    "news_id": "INTEL_BEAR_23",
+    "headline": "【税收利空】传言称财政部正考虑在明年正式开征资本利得税和房产税。",
+    "event_type": "POLICY_LEAK",
+    "impact_score": -0.11,
+    "ai_prompt": "这是对资本最深层的震慑。税务大棒挥下的预期，足以让炒作资金连夜逃亡。房地产和股市将迎来双重打击。",
+    "explanation": "【资本利得税】：对买卖股票、债券、房产等资产所获利润征收的税。"
+  },
+  {
+    "news_id": "INTEL_BEAR_24",
+    "headline": "【就业恶化】内部智库报告警示，今年高校毕业生真实就业率可能不足历史平均水平的一半。",
+    "event_type": "MACRO_MISS",
+    "impact_score": -0.09,
+    "ai_prompt": "失业是经济衰退最痛的伤疤。没有收入就没有消费，没有消费企业就没有利润。这是一个宏观死循环的开端。",
+    "explanation": "【就业率】：衡量劳动力市场景气度的关键指标。"
+  },
+  {
+    "news_id": "INTEL_BEAR_25",
+    "headline": "【债务危机】多家地方公交公司及医院爆出长期拖欠员工薪资，基层财政捉襟见肘。",
+    "event_type": "FISCAL_CRISIS",
+    "impact_score": -0.10,
+    "ai_prompt": "当保运转都成了问题，你还指望他们搞大基建刺激经济吗？地方财政的寒气将传递给每一个产业链的上下游。",
+    "explanation": "【基层财政】：地方政府（特别是市县级）的财政收支状况。"
+  },
+  {
+    "news_id": "INTEL_BEAR_26",
+    "headline": "【退市潮】交易所连发数十道退市风险警示函，全面注册制下'垃圾股'出清速度成倍加快。",
+    "event_type": "MARKET_REFORM",
+    "impact_score": -0.07,
+    "ai_prompt": "小盘股的血雨腥风虽然对沪深300直接影响不大，但恐慌情绪是会传染的。流动性枯竭的恐惧将笼罩整个市场。",
+    "explanation": "【全面注册制】：将企业上市的决定权交还市场，同时严格执行退市制度的改革。"
+  },
+  {
+    "news_id": "INTEL_BEAR_27",
+    "headline": "【信托警报】监管部门紧急排查全行业'非标理财'产品，要求年底前规模压降50%。",
+    "event_type": "DELEVERAGING",
+    "impact_score": -0.10,
+    "ai_prompt": "去杠杆的刀子割到了大动脉。非标资金的断链将引发无数地产和城投项目的烂尾，这是一场人为的流动性危机。",
+    "explanation": "【非标理财】：未在银行间市场或证券交易所交易的债权性资产，风险较高。"
+  },
+  {
+    "news_id": "INTEL_BEAR_28",
+    "headline": "【技术面崩塌】沪深300指数有效跌破了过去十年的重要长期上升趋势线。",
+    "event_type": "ALGO_ALERT",
+    "impact_score": -0.08,
+    "ai_prompt": "技术面的彻底绝望。趋势线一旦跌破，所有基于此线设定的量化多头策略将自动转为空头，踩踏不可避免。",
+    "explanation": "【上升趋势线】：连接K线图上连续的低点所形成的向上倾斜的直线，视为重要支撑。"
+  },
+  {
+    "news_id": "INTEL_BEAR_29",
+    "headline": "【外资定调】摩根士丹利发布名为《周期的黄昏》长篇看空报告，建议客户全面清仓新兴市场。",
+    "event_type": "FOREIGN_CAPITAL",
+    "impact_score": -0.09,
+    "ai_prompt": "顶级投行的号召力是可怕的。这种旗帜鲜明的看空报告，将引发全球被动配置资金的机械式减仓。",
+    "explanation": "【新兴市场】：经济快速增长但市场机制尚不完善的国家或地区，包括中国A股。"
+  },
+  {
+    "news_id": "INTEL_BEAR_30",
+    "headline": "【出口坠崖】由于某主要贸易伙伴国陷入深度衰退，国内港口集装箱空箱堆积如山。",
+    "event_type": "MACRO_MISS",
+    "impact_score": -0.09,
+    "ai_prompt": "空箱子堆成山，是外贸停滞的无声悲歌。出口制造业面临毁灭性打击，大盘的盈利预期将被狠狠向下修正。",
+    "explanation": "【集装箱空箱】：没有装载货物的集装箱，空箱堆积意味着出口需求萎靡。"
+  },
+  {
+    "news_id": "INTEL_BEAR_31",
+    "headline": "【新能源泡沫】光伏全产业链价格雪崩，组件价格跌破现金成本，行业进入惨烈洗牌期。",
+    "event_type": "SECTOR_BUST",
+    "impact_score": -0.07,
+    "ai_prompt": "曾经最耀眼的明星赛道变成了杀估值的地狱。产能过剩的屠刀无情落下，赛道股的暴跌将拖累大盘下行。",
+    "explanation": "【现金成本】：企业生产产品所需支出的真金白银成本，跌破此线意味着生产越多亏越多。"
+  },
+  {
+    "news_id": "INTEL_BEAR_32",
+    "headline": "【雪球敲入】股指持续阴跌导致千亿规模的'雪球'衍生产品集中触发敲入线，引发强制平仓。",
+    "event_type": "DERIVATIVE_CRASH",
+    "impact_score": -0.10,
+    "ai_prompt": "衍生品市场的多米诺骨牌倒了。券商为了对冲风险被迫在期指上疯狂做空，这种负反馈螺旋是极其恐怖的。",
+    "explanation": "【雪球】：一种带有敲入/敲出条款的期权衍生品，一旦跌破敲入价会导致投资者面临重大亏损及券商砸盘。"
+  },
+  {
+    "news_id": "INTEL_BEAR_33",
+    "headline": "【人口拐点】内部预估数据显示，本年度全国新出生人口可能跌破700万大关。",
+    "event_type": "MACRO_MISS",
+    "impact_score": -0.08,
+    "ai_prompt": "人口是所有经济大厦的基石。长远预期的彻底悲观，会让资金彻底丧失投资母婴、教育、房地产的兴趣。",
+    "explanation": "【人口拐点】：人口结构或数量发生根本性转变的节点。"
+  },
+  {
+    "news_id": "INTEL_BEAR_34",
+    "headline": "【险资撤退】两家超大型保险公司内部风控升级，下达指令要求三日内大幅压降权益资产仓位。",
+    "event_type": "INSTITUTIONAL_MOVE",
+    "impact_score": -0.09,
+    "ai_prompt": "连最稳健的压舱石都在逃命。险资的体量决定了他们的卖出不是涓涓细流，而是冲垮一切的泥石流。",
+    "explanation": "【压降】：通过卖出资产来降低在某一领域的投资比例。"
+  },
+  {
+    "news_id": "INTEL_BEAR_35",
+    "headline": "【互联网严冬】反垄断重拳再击，两大互联网巨头被处以百亿级天价罚单并要求拆分核心业务。",
+    "event_type": "REGULATORY_CRACKDOWN",
+    "impact_score": -0.10,
+    "ai_prompt": "旧有的商业帝国被肢解。资本对平台经济的估值逻辑彻底碎裂，这种恐慌将蔓延至整个港股和A股的科技阵营。",
+    "explanation": "【反垄断】：政府阻止企业形成垄断地位，维护市场公平竞争的行为。"
+  },
+  {
+    "news_id": "INTEL_BEAR_36",
+    "headline": "【大宗风暴】由于全球需求萎缩预期，国际铜价和铁矿石价格单日暴跌超8%。",
+    "event_type": "GLOBAL_MACRO",
+    "impact_score": -0.07,
+    "ai_prompt": "'铜博士'是对经济最敏感的金属。大宗商品的暴跌预示着全球工业生产的停滞，周期股将迎来至暗时刻。",
+    "explanation": "【铜博士】：因铜广泛应用于工业，其价格走势常被视为全球经济健康状况的晴雨表。"
+  },
+  {
+    "news_id": "INTEL_BEAR_37",
+    "headline": "【资金链断裂】多地传出供应商围堵知名车企总部的事件，该车企账上现金已无法支付货款。",
+    "event_type": "SECTOR_BUST",
+    "impact_score": -0.08,
+    "ai_prompt": "造车新势力的光环褪去，留下一地鸡毛。制造业资金链断裂的破坏力极强，银行的坏账隐忧再次浮现。",
+    "explanation": "【资金链】：企业在经营过程中资金的流转循环，断裂即意味着破产危机。"
+  },
+  {
+    "news_id": "INTEL_BEAR_38",
+    "headline": "【汇率干预放弃】传央行将暂缓对外汇市场的常态化干预，允许人民币汇率自由寻底。",
+    "event_type": "POLICY_LEAK",
+    "impact_score": -0.11,
+    "ai_prompt": "放弃抵抗意味着深不见底的贬值预期。资金将不惜一切代价换取美元出逃，A股流动性面临灭顶之灾。",
+    "explanation": "【自由寻底】：由市场供求力量决定价格，不设政策底线。"
+  },
+  {
+    "news_id": "INTEL_BEAR_39",
+    "headline": "【消费税利空】高端白酒行业的消费税征收环节后移并提高税率的方案已定稿，即将实施。",
+    "event_type": "REGULATORY_CRACKDOWN",
+    "impact_score": -0.09,
+    "ai_prompt": "白酒是A股的信仰，而信仰即将被征税。利润的直接侵蚀将让最坚挺的价值投资标的遭遇无情抛售。",
+    "explanation": "【消费税后移】：将征税环节从生产端移至批发零售端，通常会显著增加企业税负。"
+  },
+  {
+    "news_id": "INTEL_BEAR_40",
+    "headline": "【信任危机】国家队救市资金被曝出在关键点位未进行任何实质性买入，市场预期完全落空。",
+    "event_type": "FALSE_HOPE",
+    "impact_score": -0.12,
+    "ai_prompt": "最大的绝望不是利空，而是唯一的救星放弃了你。预期的落空将引发比之前更惨烈的绝望性抛售。",
+    "explanation": "【预期落空】：市场原本期待的利好事件未能发生，常导致强烈的负面反应。"
+  },
+  {
+    "news_id": "INTEL_NOISE_01",
+    "headline": "【情报】某知名私募基金经理周末被拍到在澳门豪赌，传言其个人面临财务危机。",
+    "event_type": "GOSSIP",
+    "impact_score": -0.01,
+    "ai_prompt": "花大价钱买来这种八卦？大佬的私生活或许引人瞩目，但对市值数十万亿的沪深300来说，这连一朵浪花都算不上。",
+    "explanation": "【噪音】：看似惊人但对宏观大盘走势毫无实质影响的信息。"
+  },
+  {
+    "news_id": "INTEL_NOISE_02",
+    "headline": "【情报】某网红经济学家在私密群发布了一份长达三万字的《中国经济未来十年展望》。",
+    "event_type": "ANALYST_OPINION",
+    "impact_score": 0.00,
+    "ai_prompt": "长篇大论往往掩盖了观点的苍白。在分秒必争的量化交易场里，十年的展望毫无指导意义。别被空话浪费了注意力。",
+    "explanation": "【经济学家】：研究经济理论的人，但其长远预测往往对短期交易毫无帮助。"
+  },
+  {
+    "news_id": "INTEL_NOISE_03",
+    "headline": "【情报】一家市值仅50亿的农林牧渔企业宣布将投资1个亿跨界研发人工智能算力芯片。",
+    "event_type": "CORPORATE_GIMMICK",
+    "impact_score": 0.01,
+    "ai_prompt": "典型的概念炒作。这种蹭热点的小企业连沪深300的成分股都进不去。无视这种低级的博眼球行为。",
+    "explanation": "【跨界研发】：企业进入与其主业完全不相关的领域，多为炒作股价。"
+  },
+  {
+    "news_id": "INTEL_NOISE_04",
+    "headline": "【情报】某沿海城市的二线港口公布上月吞吐量，同比下降了0.5%。",
+    "event_type": "MICRO_DATA",
+    "impact_score": -0.01,
+    "ai_prompt": "太过微观的数据就像显微镜下的灰尘。一个二线港口的微小波动，无法推导出全国宏观经济的衰退。",
+    "explanation": "【吞吐量】：港口处理货物的数量。"
+  },
+  {
+    "news_id": "INTEL_NOISE_05",
+    "headline": "【情报】苹果公司发布了新一代智能手表，新增了多项健康监测功能，供应链一片欢腾。",
+    "event_type": "PRODUCT_LAUNCH",
+    "impact_score": 0.01,
+    "ai_prompt": "一块手表救不了大盘。哪怕供应链能赚点辛苦钱，这种局部产品的迭代也无法扭转宏观经济的周期重力。",
+    "explanation": "【供应链】：为核心企业提供零部件和服务的企业网络。"
+  },
+  {
+    "news_id": "INTEL_NOISE_06",
+    "headline": "【情报】传某头部直播带货主播因税务问题正被约谈，涉及漏税金额高达数亿元。",
+    "event_type": "CELEBRITY_SCANDAL",
+    "impact_score": -0.01,
+    "ai_prompt": "网红的覆灭是互联网吃瓜群众的狂欢，但这不是量化研究员该关心的事。它影响不了银行的利息，也影响不了基建的投资。",
+    "explanation": "【税务约谈】：税务机关对纳税人进行询问调查的过程。"
+  },
+  {
+    "news_id": "INTEL_NOISE_07",
+    "headline": "【情报】欧洲某小国中央银行宣布加息25个基点，以应对国内温和通胀。",
+    "event_type": "GLOBAL_NOISE",
+    "impact_score": -0.01,
+    "ai_prompt": "如果你连一只南美洲蝴蝶拍打翅膀都要恐慌，那你没法在市场上生存。这种非核心经济体的政策对A股毫无外溢效应。",
+    "explanation": "【加息】：央行提高基准利率。"
+  },
+  {
+    "news_id": "INTEL_NOISE_08",
+    "headline": "【情报】一项最新的医学研究表明，长期饮用某类茶饮料可能轻微降低血脂。",
+    "event_type": "HEALTH_STUDY",
+    "impact_score": 0.00,
+    "ai_prompt": "极具迷惑性的情报！你可能会联想到利好消费板块，但实际上这种学术研究转化为商业利润需要数年时间。纯粹的噪音。",
+    "explanation": "【学术研究】：通常离资本市场的短期定价逻辑非常遥远。"
+  },
+  {
+    "news_id": "INTEL_NOISE_09",
+    "headline": "【情报】某新能源车企CEO在社交媒体发文，怒斥竞争对手的自动驾驶技术是'谋财害命'。",
+    "event_type": "CEO_GOSSIP",
+    "impact_score": 0.00,
+    "ai_prompt": "商战里的口水仗。这种情绪宣泄除了给媒体贡献流量，不会改变行业的竞争格局，更不会改变大盘的方向。",
+    "explanation": "【口水仗】：企业间的公关言语冲突。"
+  },
+  {
+    "news_id": "INTEL_NOISE_10",
+    "headline": "【情报】一份来源不明的表格显示，下月将有三场非重要经济论坛在京沪两地同时举办。",
+    "event_type": "TRIVIAL_EVENT",
+    "impact_score": 0.00,
+    "ai_prompt": "论坛年年有，废话特别多。没有实质性政策出台的会议，连成为炒作题材的资格都没有。扔进垃圾桶。",
+    "explanation": "【经济论坛】：各界人士讨论经济的会议，通常仅作交流之用。"
+  },
+  {
+    "news_id": "INTEL_NOISE_11",
+    "headline": "【情报】著名流行歌手宣布将在全国八个城市举办规模空前的巡回演唱会。",
+    "event_type": "ENTERTAINMENT",
+    "impact_score": 0.01,
+    "ai_prompt": "演唱会确实能带动一点文旅消费，但这在整个GDP的汪洋大海里连一滴水都算不上。保持你的专业高冷感。",
+    "explanation": "【文旅消费】：文化和旅游方面的支出。"
+  },
+  {
+    "news_id": "INTEL_NOISE_12",
+    "headline": "【情报】一份研报长篇累牍地分析了厄尔尼诺现象对南美某特定品种咖啡豆产量的影响。",
+    "event_type": "NICHE_COMMODITY",
+    "impact_score": 0.00,
+    "ai_prompt": "做农产品期货的人或许会奉为圭臬，但你是做沪深300股指的。你的视线应该盯着中南海和美联储，而不是咖啡豆。",
+    "explanation": "【厄尔尼诺】：一种可能导致极端天气的气候现象。"
+  },
+  {
+    "news_id": "INTEL_NOISE_13",
+    "headline": "【情报】一家仅上市半年的初创软件公司宣布实施罕见的10转10派5元分红方案。",
+    "event_type": "CORPORATE_ACTION",
+    "impact_score": 0.01,
+    "ai_prompt": "高送转游戏。小盘股的数字魔术也许能拉上两个涨停板，但它丝毫改变不了宏观大盘沉重的步伐。",
+    "explanation": "【高送转】：大幅度送红股或转增股本，通常视为炒作题材。"
+  },
+  {
+    "news_id": "INTEL_NOISE_14",
+    "headline": "【情报】国际足联正式宣布下届世界杯的举办城市名单及赞助商候选人。",
+    "event_type": "SPORTS_EVENT",
+    "impact_score": 0.00,
+    "ai_prompt": "体育盛事令人热血沸腾，但在冷血的量化模型里，它的权重为零。别让你的个人爱好干扰了交易逻辑。",
+    "explanation": "【赞助商】：为赛事提供资金以换取品牌曝光的企业。"
+  },
+  {
+    "news_id": "INTEL_NOISE_15",
+    "headline": "【情报】一则被广泛转发的视频显示，某高档写字楼楼下中午买盒饭的白领队伍排了五十米长。",
+    "event_type": "ANECDOTE",
+    "impact_score": -0.01,
+    "ai_prompt": "碎片化的见闻极易误导人。你以为这是消费降级的铁证？也许只是那天楼下新开了一家打折的快餐店。切忌以偏概全。",
+    "explanation": "【幸存者偏差/以偏概全】：仅凭有限的、局部的观察得出宏观结论的逻辑谬误。"
+  },
+  {
+    "news_id": "INTEL_NOISE_16",
+    "headline": "【情报】知名星象学家预测，下个月水星逆行将导致全球金融市场出现难以预料的震荡。",
+    "event_type": "ASTROLOGY",
+    "impact_score": 0.00,
+    "ai_prompt": "当你开始相信玄学，你的交易生涯也就到头了。把玄学当情报买进来，说明你现在极其焦虑。深呼吸，看看均线和市盈率。",
+    "explanation": "【水星逆行】：占星学用语，与现代金融学毫无关联。"
+  },
+  {
+    "news_id": "INTEL_NOISE_17",
+    "headline": "【情报】一家主营童装的上市公司发布公告称，将全资收购一家面临亏损的元宇宙游戏公司。",
+    "event_type": "CORPORATE_GIMMICK",
+    "impact_score": -0.01,
+    "ai_prompt": "这是大股东急着套现跑路的烟雾弹。这不过是大海里的一只跳梁小丑，沪深300的巨轮不会因为它的沉没而减速。",
+    "explanation": "【元宇宙】：曾被广泛炒作的虚拟现实概念。"
+  },
+  {
+    "news_id": "INTEL_NOISE_18",
+    "headline": "【情报】某财经大V在直播间信誓旦旦地表示，他舅舅的朋友在发改委工作，听说马上要发钱。",
+    "event_type": "RUMOR",
+    "impact_score": 0.01,
+    "ai_prompt": "地摊级别的马路消息。在缺乏任何交叉验证的情况下，这种信口雌黄是市场上最廉价的垃圾。学会过滤它。",
+    "explanation": "【马路消息】：来源不明、无法证实的小道消息。"
+  },
+  {
+    "news_id": "INTEL_NOISE_19",
+    "headline": "【情报】某地方法院审结了一起涉案金额五十万元的民间借贷纠纷案，判决书已公开。",
+    "event_type": "LEGAL_TRIVIA",
+    "impact_score": 0.00,
+    "ai_prompt": "每天都有成千上万的案件在宣判。五十万的金额连一秒钟的盘面交易量都算不上。是谁把这种东西塞进了情报库？",
+    "explanation": "【民间借贷】：公民之间、公民与法人之间的借贷活动。"
+  },
+  {
+    "news_id": "INTEL_NOISE_20",
+    "headline": "【情报】今天也是一个平平无奇的交易日，阳光灿烂，交易大厅里的咖啡机刚刚维修完毕。",
+    "event_type": "DAILY_LIFE",
+    "impact_score": 0.00,
+    "ai_prompt": "没有消息就是好消息。有时候，市场需要的只是时间的流逝。学会享受平静，而不是在没有信号的时候强行给自己加戏。",
+    "explanation": "【空仓也是一种操作】：在局势不明朗时保持资金安全。"
+  }
+]

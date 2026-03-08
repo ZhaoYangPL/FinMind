@@ -253,7 +253,8 @@ function getDefaultKnowledge(bias: string): string[] {
 }
 
 /**
- * AI 评价生成函数：自由体叙事风格
+ * AI 评价生成函数：结构化分点评析 + 老友式语气
+ * 解决：分析详细、个性化、分点结构、自然语气、有据判断
  */
 async function getAIEvaluation(
   profile: PersonalityProfile, 
@@ -261,44 +262,117 @@ async function getAIEvaluation(
   scores: GameScores,
   trade: SignificantTrade 
 ): Promise<string> {
-  console.log(">>> [STRICT DEBUG] 启动自由体复盘模式...");
+  console.log(">>> [STRICT DEBUG] 启动结构化复盘模式...");
   const start = Date.now();
   
-  // 根据收益率动态调整语气
+  // 根据收益率动态调整语气基调
   const returnNum = parseFloat(scores.returnRate);
-  let toneHint = "理性客观，富有教育意义";
+  let toneHint = "客观理性，像老朋友一样坦诚交流";
   
   if (returnNum > 10) {
-    toneHint = "专业赞赏，同时提示潜在风险，保持严谨";
+    toneHint = "由衷欣赏，同时像老友一样提醒风险";
   } else if (returnNum < -5) {
-    toneHint = "温暖鼓励，客观分析失误原因，提供建设性建议";
-  } else {
-    toneHint = "理性复盘，侧重知识科普，兼具适度的趣味性";
+    toneHint = "温暖鼓励，像老朋友一样帮TA找原因、给建议";
   }
   
+  // 构建详细的判断依据数据
+  const logicRate = Math.round(features.logicMatchRate * 100);
+  const noiseRate = Math.round(features.noiseFilterRate * 100);
+  const avgHesitationSec = (features.avgHesitation / 1000).toFixed(1);
+  const newsReactionSec = (features.newsReactionSpeed / 1000).toFixed(1);
+  const winRatePercent = Math.round(features.winRate * 100);
+  const maxLossPercent = (features.maxSingleLoss * 100).toFixed(1);
+  const avgProfitPercent = (features.avgProfitWhenWin * 100).toFixed(1);
+  const avgLossPercent = Math.abs(features.avgLossWhenLose * 100).toFixed(1);
+  
   const prompt = `
-你是一位行为金融学教授，请为这位玩家写一段**专业且富有教育意义**的复盘点评。
+你是一位有着20年实战经验的投资人，也是玩家的老朋友。请基于以下**具体数据**，为TA写一份个性化的交易复盘。
 
-【原始数据】
-收益率：${scores.returnRate}% | 性格：${profile.label} | 偏差：${profile.primaryBias}
-决策耗时均值：${(features.avgHesitation / 1000).toFixed(1)}s | 亏损坚持次数：${features.lossAversionCount}
-关键交易：${trade.ticker} ${trade.action} (盈亏${trade.pnlRate}%)，背景：${trade.newsContext}
+═══════════════════════════════════════
+【本局核心数据 - 每项分析都必须引用】
+═══════════════════════════════════════
 
-【写作要求】
-- 总字数 200-280 字，语气：${toneHint}
-- **风格指南**：
-  1. **严谨专业**：减少花哨的比喻和黑色幽默，用清晰的逻辑分析行为。
-  2. **教育性**：必须包含至少 1 个具体的行为金融学概念（如处置效应、羊群效应等），并结合玩家数据进行解释。
-  3. **客观鼓励**：如果玩家亏损，请给予温暖的鼓励，指出这只是模拟，失败是学习的开始。
-  4. **适度娱乐**：语言生动但不轻浮，让玩家在轻松的阅读中获得知识。
-- 结构：用自然段落流畅叙事，不要使用"第一/第二"或"板块"等死板结构。
-- 结尾：一句富有哲理的投资箴言（避免陈词滥调）。
+📊 收益表现：${scores.returnRate}%
+🎭 决策风格标签：${profile.label}
+🎯 核心行为特征：${profile.primaryBias}
 
-【禁止事项】
-- 禁止使用讽刺、挖苦或过度的黑色幽默。
-- 禁止使用复杂的隐喻（如"闻到烟味冲出电影院"等）。
-- 禁止复读数据原文。
-- 禁止使用超过2个emoji。
+📈 十二大维度详细数据：
+├─ 逻辑一致性：${logicRate}%（${logicRate > 75 ? '高' : logicRate > 50 ? '中等' : '偏低'}）
+├─ 抗噪能力：${noiseRate}%（过滤杂音的表现）
+├─ 平均决策耗时：${avgHesitationSec}秒
+├─ 新闻反应速度：${newsReactionSec}秒
+├─ 胜率：${winRatePercent}%（盈利交易占比）
+├─ 单笔最大亏损：${maxLossPercent}%
+├─ 盈利时平均收益：+${avgProfitPercent}%
+├─ 亏损时平均亏损：-${avgLossPercent}%
+├─ 损失厌恶触发：${features.lossAversionCount}次
+├─ 止盈次数：${features.profitTakingCount}次
+├─ 追涨(FOMO)次数：${features.fomoCount}次
+├─ 恐慌抛售次数：${features.panicSellCount}次
+├─ 手动交易次数：${features.manualTradeCount}次
+└─ 关键交易：${trade.ticker} ${trade.action} (盈亏${trade.pnlRate}%)，背景：${trade.newsContext}
+
+═══════════════════════════════════════
+【写作要求 - 严格遵循】
+═══════════════════════════════════════
+
+🎯 人设定位：
+你是TA认识多年的投资圈老友，说话自然、真诚，不端着。用"你"直接对话，偶尔可以用"咱们"拉近距离。
+
+📝 结构要求（必须分6点，每点独立成段）：
+
+**① 开场白（30-40字）**
+根据收益率给一句走心的开场。盈利就夸得具体，亏损就给鼓励，别用套话。
+
+**② 决策风格点评（50-70字）**
+结合"${profile.label}"这个标签，引用具体数据说明：
+- 为什么给TA这个标签？（必须引用${logicRate}%或${noiseRate}%或${avgHesitationSec}秒等数据）
+- 这个风格在本局带来了什么结果？（引用胜率${winRatePercent}%或收益${scores.returnRate}%）
+
+**③ 关键行为剖析（60-80字）**
+聚焦最突出的1-2个行为特征，必须引用数据说明判断依据：
+${features.lossAversionCount > 0 ? `- 损失厌恶：${features.lossAversionCount}次该卖没卖，最大单笔亏损${maxLossPercent}%` : ''}
+${features.profitTakingCount > 0 ? `- 止盈表现：${features.profitTakingCount}次成功止盈，平均获利${avgProfitPercent}%` : ''}
+${features.manualTradeCount > 3 ? `- 频繁操作：${features.manualTradeCount}次手动交易，胜率${winRatePercent}%` : ''}
+${features.fomoCount > 0 ? `- 追涨行为：${features.fomoCount}次FOMO买入，追高被套` : ''}
+${features.panicSellCount > 0 ? `- 恐慌抛售：${features.panicSellCount}次恐慌卖出，卖在反弹前` : ''}
+${noiseRate < 50 ? `- 被噪音干扰：抗噪能力仅${noiseRate}%，${features.panicSellCount}次被杂音吓出场` : ''}
+${logicRate > 80 ? `- 逻辑清晰：${logicRate}%的一致性，新闻反应${newsReactionSec}秒` : ''}
+${features.winRate > 0.6 && features.avgProfitWhenWin > 0.1 ? `- 盈亏比优秀：胜率${winRatePercent}%，平均盈利${avgProfitPercent}% vs 亏损${avgLossPercent}%` : ''}
+
+**④ 至暗时刻复盘（40-60字）**
+分析这笔交易：${trade.ticker} ${trade.action} (${trade.pnlRate}%)，当时${trade.newsContext}。为什么会做这个决策？现在回头看可以怎么改进？
+
+**⑤ 老友建议（40-50字）**
+像老朋友给建议一样，针对TA的具体问题给1-2条可执行的建议，别说空话。
+${features.lossAversionCount > 1 ? '建议：设置硬性止损线，到点就执行，别犹豫。' : ''}
+${features.fomoCount > 1 ? '建议：看到大涨先冷静5分钟，别急着追。' : ''}
+${features.panicSellCount > 1 ? '建议：利空出来先分析影响程度，别一吓就卖。' : ''}
+${features.manualTradeCount > 5 && features.winRate < 0.5 ? '建议：减少操作频率，你交易越多亏得越多。' : ''}
+${noiseRate < 0.5 ? '建议：学会过滤噪音，大部分市场消息其实不用理会。' : ''}
+
+**⑥ 结尾金句（15-25字）**
+一句走心的投资感悟，像老朋友喝酒时的感慨，别用陈词滥调。
+
+═══════════════════════════════════════
+【语气与风格禁令】
+═══════════════════════════════════════
+
+✅ 要做的：
+- 像老朋友聊天一样自然、真诚
+- 每一点都要引用上面的具体数据
+- 用具体事实支撑每一个判断
+- 根据数据组合给出独特评价，不要模板化
+
+❌ 禁止的：
+- 禁止学术腔、教授口吻
+- 禁止用"笔者""笔者认为"
+- 禁止模板化套话（如"投资有风险"）
+- 禁止emoji
+- 禁止空洞的形容词堆砌
+- 禁止对谁都一样的评价
+
+总字数控制在280-380字之间。
   `;
 
   try {
@@ -325,7 +399,7 @@ async function getAIEvaluation(
       body: JSON.stringify({
         model: apiModel,
         messages: [
-          { role: "system", content: "你是一位严谨、专业的行为金融学教授，致力于通过客观理性的分析帮助玩家提升认知。你的风格富有教育性和知识性，兼具适度的娱乐性，但绝不使用过度的比喻或讽刺。当玩家表现不佳时，你会给予温暖的鼓励。" },
+          { role: "system", content: "你是一位有着20年实战经验的投资人，说话像老朋友一样自然真诚。不用学术术语，不端着，不模板化。每句话都要有依据，根据具体数据给出独特评价。" },
           { role: "user", content: prompt }
         ],
         stream: false,
@@ -349,7 +423,7 @@ async function getAIEvaluation(
     const errorMessage = error instanceof Error ? error.message : String(error);
     console.error(`>>> [FAIL] AI 接口崩溃: ${errorMessage}`);
     
-    return `导师暂时无言。\n\n[调试信息] ${errorMessage}`;
+    return `老朋友暂时无言。\n\n[调试信息] ${errorMessage}`;
   }
 }
 

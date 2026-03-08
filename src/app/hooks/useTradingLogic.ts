@@ -129,6 +129,11 @@ export default function useTradingLogic(initialCapital = 100000) {
 		}
 	}, [currentPrice, entryPrice, positionSize]);
 
+	// 💎 扣除现金（用于购买情报）
+	const deductCash = useCallback((amount: number) => {
+		setCash((prev) => Math.max(0, prev - amount));
+	}, []);
+
 	return {
 		cash,
 		positionSize,
@@ -138,5 +143,6 @@ export default function useTradingLogic(initialCapital = 100000) {
 		handleBuy,
 		handleSell,
 		updatePrice,
+		deductCash,
 	};
 }

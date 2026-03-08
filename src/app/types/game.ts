@@ -19,8 +19,16 @@ export interface ExtractedFeatures {
   noiseFilterRate: number;
   avgHesitation: number;
   lossAversionCount: number;
-  manualTradeCount: number;  // 💡 添加缺失的字段
-  totalReturnRate?: number;  // 💡 添加可选字段
+  manualTradeCount: number;
+  profitTakingCount: number;
+  maxSingleLoss: number;
+  winRate: number;
+  avgProfitWhenWin: number;
+  avgLossWhenLose: number;
+  newsReactionSpeed: number;
+  fomoCount: number;
+  panicSellCount: number;
+  totalReturnRate?: number;
 }
 
 export interface PersonalityProfile {
@@ -80,3 +88,17 @@ export interface LeaderboardResponse {
   error?: string;
   rank?: number;  // 上传后返回的排名
 }
+
+// 💎 付费情报系统相关类型
+export interface PaidIntel {
+  news_id: string;
+  headline: string;
+  event_type: string;
+  impact_score: number;
+  ai_prompt: string;
+  explanation: string;
+}
+
+// 情报价格范围
+export const INTEL_MIN_COST = 1000;
+export const INTEL_MAX_COST = 5000;
