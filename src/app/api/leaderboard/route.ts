@@ -7,6 +7,30 @@ import { LeaderboardEntry, LeaderboardUploadPayload } from '@/app/types/game';
 const DATA_DIR = path.join(process.cwd(), 'data');
 const LEADERBOARD_FILE = path.join(DATA_DIR, 'leaderboard.json');
 
+const MOCK_LEADERBOARD: LeaderboardEntry[] = [
+  {
+    id: 'mock_001',
+    nickname: 'Weekend',
+    returnRate: 6.8,
+    gameTime: 432,
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString()
+  },
+  {
+    id: 'mock_002',
+    nickname: '小豆子',
+    returnRate: 3.4,
+    gameTime: 335,
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString()
+  },
+  {
+    id: 'mock_003',
+    nickname: '魔丸',
+    returnRate: 1.2,
+    gameTime: 182,
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 6).toISOString()
+  }
+];
+
 // 确保数据目录存在
 function ensureDataDir() {
   if (!fs.existsSync(DATA_DIR)) {
@@ -20,23 +44,27 @@ function readLeaderboard(): LeaderboardEntry[] {
     ensureDataDir();
     if (fs.existsSync(LEADERBOARD_FILE)) {
       const data = fs.readFileSync(LEADERBOARD_FILE, 'utf-8');
-      return JSON.parse(data);
+      const parsed = JSON.parse(data);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
     }
-    return [];
+    return MOCK_LEADERBOARD;
   } catch (error) {
     console.error('读取排行榜数据失败:', error);
-    return [];
+    return MOCK_LEADERBOARD;
   }
 }
 
 // 写入排行榜数据
-function writeLeaderboard(data: LeaderboardEntry[]): void {
+function writeLeaderboard(data: LeaderboardEntry[]): boolean {
   try {
     ensureDataDir();
     fs.writeFileSync(LEADERBOARD_FILE, JSON.stringify(data, null, 2), 'utf-8');
+    return true;
   } catch (error) {
     console.error('写入排行榜数据失败:', error);
-    throw error;
+    return false;
   }
 }
 
@@ -146,15 +174,16 @@ export async function POST(request: Request) {
     // 只保留前100名
     const top100 = sortedLeaderboard.slice(0, 100);
     
-    // 写入文件
-    writeLeaderboard(top100);
+  // 写入文件（失败时降级为内存数据，不影响返回）
+  const persisted = writeLeaderboard(top100);
     
     console.log(`[Leaderboard] 新玩家上榜: ${trimmedNickname}, 收益率: ${returnRate}%, 排名: #${rank}`);
     
     return NextResponse.json({
       success: true,
       rank,
-      data: top100
+      data: top100,
+      persisted
     });
   } catch (error) {
     console.error('上传排行榜失败:', error);

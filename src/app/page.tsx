@@ -77,6 +77,9 @@ export default function Page() {
   const [currentPlayerId, setCurrentPlayerId] = useState<string>('');
   const [pendingReturnRate, setPendingReturnRate] = useState(0);
   const [leaderboardError, setLeaderboardError] = useState('');
+  const [leaderboardEntries, setLeaderboardEntries] = useState([] as import('./types/game').LeaderboardEntry[]);
+  const [leaderboardLoading, setLeaderboardLoading] = useState(false);
+  const [leaderboardFetchError, setLeaderboardFetchError] = useState('');
   
   const trading = useTradingLogic(100000);
   
@@ -157,10 +160,20 @@ export default function Page() {
     setIsGenerating(true);
 
     try {
+      const computeFinalCash = () => {
+        const positionSize = trading.positionSize;
+        const entryPrice = trading.entryPrice;
+        if (positionSize < 0 && entryPrice) {
+          const qty = Math.abs(positionSize);
+          return trading.cash + (2 * entryPrice - lastPrice) * qty;
+        }
+        return trading.cash + (positionSize * lastPrice);
+      };
+
       const payload: GameSubmitPayload = {
         sessionId: "player_1",
         initialCash: 100000,
-        finalCash: trading.cash + (trading.positionSize * lastPrice),
+        finalCash: computeFinalCash(),
         decisions: decisionsRef.current
       };
 
@@ -210,15 +223,40 @@ export default function Page() {
         setCurrentRank(result.rank);
         setCurrentPlayerId(result.data?.[0]?.id || '');
         showToast(`恭喜！你的排名：第 ${result.rank} 名`, 'success');
-        setShowLeaderboardConfirm(false);
       } else {
         setLeaderboardError(result.error || '上传失败');
+        showToast(result.error || '上传失败', 'error');
       }
     } catch (e) {
       console.error('上传排行榜失败:', e);
       setLeaderboardError('网络错误，请稍后重试');
+      showToast('网络错误，请稍后重试', 'error');
     } finally {
       setIsUploading(false);
+      setShowLeaderboardConfirm(false);
+      await loadLeaderboard();
+      setShowLeaderboard(true);
+    }
+  };
+
+  const loadLeaderboard = async () => {
+    setLeaderboardLoading(true);
+    setLeaderboardFetchError('');
+    try {
+      const response = await fetch('/api/leaderboard');
+      const result = await response.json();
+      if (result?.success && Array.isArray(result.data)) {
+        setLeaderboardEntries(result.data);
+      } else {
+        setLeaderboardEntries([]);
+        setLeaderboardFetchError(result?.error || '获取排行榜失败');
+      }
+    } catch (e) {
+      console.error('获取排行榜失败:', e);
+      setLeaderboardEntries([]);
+      setLeaderboardFetchError('获取排行榜失败');
+    } finally {
+      setLeaderboardLoading(false);
     }
   };
 
@@ -403,7 +441,7 @@ export default function Page() {
         onDecline={() => {
           setShowLeaderboardConfirm(false);
           setLeaderboardError('');
-          window.location.reload();
+          loadLeaderboard().then(() => setShowLeaderboard(true));
         }}
         isUploading={isUploading}
         serverError={leaderboardError}
@@ -414,6 +452,9 @@ export default function Page() {
         onClose={() => setShowLeaderboard(false)}
         currentRank={currentRank}
         currentPlayerId={currentPlayerId}
+        entries={leaderboardEntries}
+        isLoading={leaderboardLoading}
+        error={leaderboardFetchError}
       />
       
       <BreakingNewsModal isOpen={!!activeModalEvent} eventData={activeModalEvent} onDecision={handleDecision} />

@@ -13,7 +13,7 @@ export default function TopDashboard({
 	cash: number;
 	id?: string;
 }) {
-	const plColor = (totalPL ?? 0) >= 0 ? 'text-[#00ff88]' : 'text-[#ff3366]';
+	const plColor = (totalPL ?? 0) >= 0 ? 'text-[#ff3366]' : 'text-[#00ff88]';
 	return (
 		<header id={id} className="w-full h-14 flex items-center gap-6 overflow-hidden border-b border-[#1f1f1f] px-4">
 			<div className="w-full">

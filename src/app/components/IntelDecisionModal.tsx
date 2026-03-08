@@ -21,36 +21,36 @@ export default function IntelDecisionModal({ isOpen, intel, onDecision }: IntelD
     if (score > 0.05) {
       return {
         label: '重大利好',
-        borderColor: 'border-green-500',
-        bgColor: 'bg-green-600',
-        shadowColor: 'shadow-[0_0_50px_rgba(34,197,94,0.3)]',
+        borderColor: 'border-red-500',
+        bgColor: 'bg-red-600',
+        shadowColor: 'shadow-[0_0_50px_rgba(239,68,68,0.3)]',
         icon: '🚀'
       };
     }
     if (score > 0) {
       return {
         label: '利好',
-        borderColor: 'border-green-400',
-        bgColor: 'bg-green-500',
-        shadowColor: 'shadow-[0_0_50px_rgba(74,222,128,0.2)]',
+        borderColor: 'border-red-400',
+        bgColor: 'bg-red-500',
+        shadowColor: 'shadow-[0_0_50px_rgba(248,113,113,0.2)]',
         icon: '📈'
       };
     }
     if (score < -0.05) {
       return {
         label: '重大利空',
-        borderColor: 'border-red-500',
-        bgColor: 'bg-red-600',
-        shadowColor: 'shadow-[0_0_50px_rgba(239,68,68,0.3)]',
+        borderColor: 'border-green-500',
+        bgColor: 'bg-green-600',
+        shadowColor: 'shadow-[0_0_50px_rgba(34,197,94,0.3)]',
         icon: '💥'
       };
     }
     if (score < 0) {
       return {
         label: '利空',
-        borderColor: 'border-red-400',
-        bgColor: 'bg-red-500',
-        shadowColor: 'shadow-[0_0_50px_rgba(248,113,113,0.2)]',
+        borderColor: 'border-green-400',
+        bgColor: 'bg-green-500',
+        shadowColor: 'shadow-[0_0_50px_rgba(74,222,128,0.2)]',
         icon: '📉'
       };
     }

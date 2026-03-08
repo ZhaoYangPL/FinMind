@@ -1,0 +1,37 @@
+[
+  {
+    "id": "mock_001",
+    "nickname": "稳健老手",
+    "returnRate": 28.5,
+    "gameTime": 420,
+    "createdAt": "2026-03-06T02:40:09.472Z"
+  },
+  {
+    "id": "mock_002",
+    "nickname": "逆风翻盘",
+    "returnRate": 15.2,
+    "gameTime": 360,
+    "createdAt": "2026-03-07T14:40:09.472Z"
+  },
+  {
+    "id": "mock_003",
+    "nickname": "趋势跟随",
+    "returnRate": 8.8,
+    "gameTime": 300,
+    "createdAt": "2026-03-07T20:40:09.472Z"
+  },
+  {
+    "id": "player_1772937609492_pizvpjtny",
+    "nickname": "2",
+    "returnRate": 0.94,
+    "gameTime": 184,
+    "createdAt": "2026-03-08T02:40:09.492Z"
+  },
+  {
+    "id": "player_1772937748492_jsu45dn85",
+    "nickname": "wek",
+    "returnRate": 0.94,
+    "gameTime": 184,
+    "createdAt": "2026-03-08T02:42:28.492Z"
+  }
+]
